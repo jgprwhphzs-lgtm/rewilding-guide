@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rewilding guide</title>
+<meta name="claude:search" content="A guide to one rewilding plot in a dry Mediterranean valley. A map workspace holds a 3D model you can turn, the finished plan as a flat map, a 1956 photo you can slide against today's, and a storm simulator. Other screens cover water, planting and species with photos. Full-screen map with a side panel, deep green and straw yellow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5ef,#0f1915);--card:light-dark(#fff,#18261f);--fill:light-dark(#e6e9df,#26372e);--ink:light-dark(#17261f,#e9efe6);--soft:light-dark(#51615a,#a9bbae);--line:light-dark(#d5dbd0,#2f4338);--leaf:light-dark(#1f5a40,#9fd3b1);--on:light-dark(#1f4a38,#edcf6d);--onink:light-dark(#fff,#17261f);--straw:#edcf6d;--water:light-dark(#12445a,#0f3445);--alert:light-dark(#a81f45,#ff9ab0);--head:60px;--foot:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:calc(var(--head) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",Candara,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{line-height:1.1;font-weight:800;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4vw,44px)}h2{font-size:clamp(24px,2.6vw,30px)}h3{font-size:20px}
+p{margin:.5em 0;max-width:68ch}a{color:var(--leaf)}[hidden]{display:none!important}img{max-width:100%}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input:not([type=range]),select{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.small{font-size:15px;color:var(--soft)}
+.in{max-width:1240px;margin:auto}.band{padding:clamp(24px,3.4vw,48px) max(4vw,16px)}
+/* one look for every switch */
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:12px;background:var(--fill)}
+.seg button{border:0;background:none;border-radius:9px;min-height:40px;padding:4px 14px;font-weight:700;color:var(--ink)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--on);color:var(--onink)}
+@media(hover:hover){.seg button:not([aria-pressed=true]):not([aria-selected=true]):hover{background:var(--line)}}
+.btn{background:var(--on);color:var(--onink);border:0;border-radius:10px;min-height:44px;padding:8px 18px;font-weight:700}.quiet{background:var(--fill);color:var(--ink)}
+details>summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px}
+/* header; becomes a bar at the bottom on phones */
+header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 20px;background:#1f4a38;color:#f1f5ea}
+header>b{font-size:19px;white-space:nowrap}nav{display:flex;gap:4px}
+nav a{display:flex;align-items:center;gap:8px;color:#dfe8da;text-decoration:none;font-weight:700;padding:0 16px;height:44px;border-radius:10px}
+nav a[aria-current]{background:var(--straw);color:#17261f}nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header :focus-visible{outline-color:var(--straw)}
+@media(hover:hover){nav a:not([aria-current]):hover{background:#2c5f49}}
+/* land workspace */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 392px;height:calc(100dvh - var(--head));min-height:520px}
+.stage{position:relative;overflow:hidden;background:linear-gradient(#7fb4cb,#d9e4d3 60%)}
+.view{position:absolute;inset:0}.view>svg{display:block;width:100%;height:100%;cursor:grab;background:#8d8a72}
+#t3 canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none!important}#t3 canvas:active,.view>svg:active{cursor:grabbing}
+#t3-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+#t3-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:var(--card);border-radius:10px;padding:12px 18px;font-weight:700;width:max-content;max-width:80%;text-align:center;z-index:2}
+#t3-names{position:absolute;inset:0;pointer-events:none;overflow:hidden}#t3-names span{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;font-size:16px;color:#fff;text-shadow:0 0 3px #17261f,0 0 3px #17261f,0 1px 4px #17261f;display:flex;gap:6px;align-items:center;cursor:pointer}
+#t3-names b{background:var(--straw);color:#17261f;text-shadow:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px;border:1.5px solid #17261f}#t3-names em{font-style:normal}
+#t3-names .hot b{background:#fff;box-shadow:0 0 0 4px var(--straw)}
+.over{position:absolute;z-index:3}.over .seg,.tool,.pop{background:var(--card);box-shadow:0 1px 6px #0005}
+.tl{left:14px;top:14px;right:74px}.bl{left:14px;bottom:14px}.tr{right:14px;top:14px;display:grid;gap:8px}
+.tool{width:46px;height:46px;border:0;border-radius:12px;display:grid;place-items:center}.tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tool[aria-expanded=true]{background:var(--on);color:var(--onink)}
+.pop{right:70px;top:14px;border-radius:14px;padding:14px 16px;width:min(300px,calc(100% - 84px));max-height:calc(100% - 28px);overflow:auto;z-index:5}.pop h3{font-size:16px;margin:12px 0 6px}.pop h3:first-child{margin-top:0}
+.pop .seg{background:var(--fill)!important;box-shadow:none!important}
+.sw{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:0;min-height:44px;font-weight:700;text-align:left}.sw::after{content:"";flex:none;width:44px;height:26px;border-radius:13px;background:radial-gradient(circle at 13px 13px,#fff 9px,#0000 10px) var(--soft)}.sw[aria-pressed=true]::after{background:radial-gradient(circle at 31px 13px,var(--onink) 9px,#0000 10px) var(--on)}
+.view text{font:800 9px "Alegreya Sans",sans-serif;fill:#fff;stroke:#17261f;stroke-width:2.3px;paint-order:stroke;stroke-linejoin:round}
+#pmap .pin{cursor:pointer}#pmap .pin text{font-size:8.5px;stroke:none;fill:#17261f;text-anchor:middle}#pmap .pin.hot circle{fill:#fff;stroke:var(--straw);stroke-width:2.6}
+#photo text{font-size:15px;stroke-width:3.6px}
+.cmp{left:0;right:0;bottom:0;padding:0 0 16px}.cmp input{display:block;width:100%;margin:0;height:46px;background:none;appearance:none;-webkit-appearance:none;cursor:ew-resize}
+.cmp input::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;border:3px solid #17261f;background:var(--straw) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317261f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
+.cmp input::-moz-range-thumb{width:42px;height:42px;border-radius:50%;border:3px solid #17261f;background:var(--straw)}.cmp input::-moz-range-track{background:none}
+.cmp p{display:flex;justify-content:space-between;margin:0 14px 8px;max-width:none;font-weight:800;color:#fff;font-size:20px;text-shadow:0 0 4px #17261f,0 0 4px #17261f;pointer-events:none}
+#cmp-line{position:absolute;top:0;bottom:0;width:3px;background:var(--straw);pointer-events:none}
+.panel{background:var(--card);border-left:1px solid var(--line);overflow:auto;overscroll-behavior:contain;padding:14px 18px 24px}
+.panel .tabs{display:flex;position:sticky;top:-14px;z-index:4;margin:-14px -18px 10px;padding:14px 18px 10px;background:var(--card)}.panel .tabs .seg{flex:1;flex-wrap:nowrap}.tabs .seg button{flex:1;padding:4px 8px}
+.places{list-style:none;margin:0;padding:0}.places li{border-bottom:1px solid var(--line)}.places button{display:grid;grid-template-columns:30px 1fr 18px;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:8px 0;min-height:48px;font-weight:700;font-size:18px}
+.places i{font-style:normal;font-weight:800;font-size:16px;background:var(--straw);color:#17261f;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}.places button::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 4px}.places [aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+.places p{margin:-2px 0 14px 42px}
+.fld{margin-top:14px}.fld>b{display:block;margin-bottom:5px}.fld .seg{display:flex;flex-wrap:nowrap}.fld .seg button{flex:1;padding:4px 6px}
+#st-go{background:light-dark(#17607f,#8fcbe2);color:light-dark(#fff,#0f1915);min-width:128px}.play{display:flex;gap:8px;margin-top:16px}.play .btn{flex:1}
+#st-t{width:100%;height:44px;margin:4px 0 0;accent-color:light-dark(#17607f,#8fcbe2)}#st-clock{display:block;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+#st-say{margin:14px 0 0}#st-tab{border-collapse:collapse;width:100%;margin-top:12px;font-size:16px;font-variant-numeric:lining-nums tabular-nums}#st-tab th,#st-tab td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}#st-tab tbody th{font-weight:400}#st-tab td{font-weight:700;width:27%}
+.warn{background:light-dark(#fbeef1,#3a1c26);border-radius:12px;padding:14px 16px;margin-top:16px}.warn b{color:var(--alert)}.warn p{margin:.2em 0 0}
+/* water */
+.rain{background:var(--water);color:#eef6f8}.rain .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 56px;align-items:end}.rain .small{color:#bcd6df;max-width:none}.rain a{color:var(--straw)}
+.big{display:grid;gap:14px;margin-top:18px}.big div{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;line-height:1.35}.big b{font-size:32px;line-height:1;color:var(--straw);white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;text-align:center;font-size:15px}.months i{display:block;background:#8fc7d2;border-radius:5px 5px 0 0;margin-top:3px}.months .wet i{background:var(--straw)}.months span{display:block;padding-top:5px}
+.duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 44px;align-items:start;margin-top:20px}.duo>.pin-l{position:sticky;top:calc(var(--head) + 16px)}
+.frame{position:relative;border-radius:14px;overflow:hidden}.frame>svg{display:block;width:100%;height:auto}.frame text{font:800 9px "Alegreya Sans",sans-serif;fill:#fff;stroke:#17261f;stroke-width:2.4px;paint-order:stroke;stroke-linejoin:round}
+.rows>div{padding:14px 0;border-bottom:1px solid var(--line)}.rows>div:last-child{border:0}.rows b{font-size:18px}.rows p{margin:.15em 0 0}
+.sec{width:100%;height:auto;display:block;background:#dfe9dd;border-radius:14px;margin-top:16px}.sec text{font:700 19px "Alegreya Sans",sans-serif;fill:#17261f}
+#w-dig ol{padding-left:1.3em;margin:14px 0}#w-dig li{margin:12px 0;padding-left:4px}#w-dig li::marker{font-weight:800}
+/* planting */
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:22px}
+.area{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.area img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--fill)}.area>div{padding:14px 16px 6px;flex:1;display:flex;flex-direction:column}.area p{margin:.35em 0}.tag{font-weight:700;color:var(--leaf);font-size:16px}
+.area p:last-of-type{margin-bottom:12px}.area details{border-top:1px solid var(--line);margin-top:auto}.area dl{margin:0 0 10px}.area dt{font-weight:700}.area dd{margin:0 0 8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.two .rows{border-top:1px solid var(--line);margin-top:14px}.two .rows>div{display:grid;grid-template-columns:130px 1fr;gap:4px 18px}.two .rows p{margin:0}
+/* species */
+.find{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:10px;position:sticky;top:var(--head);z-index:5;background:var(--bg);padding:12px 0;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;padding:0;text-align:left}.tile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--fill)}.tile div{padding:10px 14px 13px;line-height:1.3}.tile b{display:block;font-size:18px;line-height:1.2}.tile span{display:block;font-size:15px;color:var(--soft);margin-top:3px}.tile .ok{color:var(--leaf);font-weight:700}.tile .inv{color:var(--alert);font-weight:700}
+@media(hover:hover){.tile:hover{border-color:var(--leaf)}.tile:hover b{text-decoration:underline}}
+dialog{border:0;padding:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#0b1410b8}
+dialog figure{margin:0}dialog img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}dialog figcaption{font-size:14px;color:var(--soft);padding:8px 22px 0}dialog .body{padding:12px 22px 22px}dialog h2{margin-top:2px}
+.fit{background:light-dark(#fbf3d8,#373319);border-radius:12px;padding:12px 14px}.x{position:sticky;top:10px;float:right;margin:10px 10px -56px 0;z-index:2;box-shadow:0 1px 6px #0005}
+footer{border-top:1px solid var(--line);padding:18px max(4vw,16px) 28px}footer p{max-width:none}
+@media(max-width:1100px) and (min-width:861px){.work{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:860px){
+:root{--head:0px;--foot:calc(62px + env(safe-area-inset-bottom,0px))}body{padding-bottom:var(--foot)}
+header{position:fixed;top:auto;bottom:0;left:0;right:0;height:var(--foot);padding:0 6px env(safe-area-inset-bottom,0px)}header>b{display:none}nav{flex:1;gap:2px}nav a{flex:1;flex-direction:column;justify-content:center;gap:1px;height:54px;padding:0;font-size:15px;line-height:1.15}nav svg{width:22px;height:22px}
+.work{display:block;height:auto;min-height:0}.stage{position:sticky;top:0;z-index:6;height:54dvh;min-height:300px}.panel{border:0;overflow:visible;padding:12px 16px 28px;min-height:46dvh}.panel .tabs{position:static;margin:0 0 8px;padding:0}
+#t3 canvas{touch-action:pan-y!important}#t3-names em,#pmap .nm{display:none}#pmap .pin circle{r:9px}#pmap .pin text{font-size:12px}#photo text{font-size:24px;stroke-width:5px}
+.tl{left:10px;top:10px;right:62px}.tl .seg button{padding:4px 10px}.tr{right:10px;top:10px;gap:6px}.tool{width:44px;height:44px}.bl{left:10px;bottom:10px}.pop{right:60px;top:10px;width:calc(100% - 70px);max-height:calc(100% - 20px)}
+.rain .in,.duo,.two{grid-template-columns:minmax(0,1fr)}.duo>.pin-l{position:static}
+.find{grid-template-columns:repeat(2,minmax(0,1fr));position:static}.find input{grid-column:1/-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile div{padding:8px 10px 11px}.tile b{font-size:17px}
+}
+@media(max-width:860px) and (max-height:520px){.stage{position:relative;height:calc(100dvh - var(--foot));min-height:0}}
+@media(max-width:560px){.frame text{font-size:13px;stroke-width:3px}.sec text{font-size:26px}.wtabs{display:flex}.wtabs button{flex:1;padding:4px 6px}.big div{grid-template-columns:112px 1fr}.big b{font-size:28px}.two .rows>div{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><b>Rewilding guide</b><nav aria-label="Main">
+<a href="#land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.500 6 2.500 6-2.500v14L15 20l-6-2.500L3 20zM9 3.500v14M15 6v14"/></svg>Land</a>
+<a href="#water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 01-13 0C5.500 11 8 8 12 3z"/></svg>Water</a>
+<a href="#planting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 13C12 8 8.500 6 4 6c0 5 3 7 8 7zM12 11c0-4 3-7 8-7 0 5-3 7.500-8 7.500"/></svg>Planting</a>
+<a href="#species"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 7.500L17 6.300A4 4 0 009.500 8v2L3 18h7.500a7 7 0 007-7V9zM10 18v3M13.500 17.500V21"/></svg>Species</a></nav></header>
+<main>
+<section id="v-land" hidden><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">My land</h1>
+<div class="work" id="land3d">
+<div class="stage" id="stage">
+<div class="view" id="t3"><img id="t3-poster" src="img/poster.jpg" alt=""><div id="t3-names" aria-hidden="true"></div><p id="t3-msg" role="status">Loading the 3D land…</p></div>
+<div class="view" id="flat" hidden><svg id="pmap" viewBox="268 158 412 356" role="img" aria-label="Map of all plots with the finished plan: tree rows on the valley strip, a flower meadow on the roadside field, a pond and dam in the hollow, three swales, planted old fields and a hedge on the slope">
+<image href="img/now-hd.jpg" width="1000" height="800"/><g id="pm-plan"></g><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" id="pm-lines"></g><g id="pm-names"></g>
+<g id="pm-scale"><path d="M600 502h57.6M600 499v6M657.600 499v6" stroke="#fff" stroke-width="1.6"/><text x="629" y="496" text-anchor="middle">40 m</text><path d="M590 503v-14m-4 5l4-6 4 6" stroke="#fff" stroke-width="1.8" fill="none"/><text x="580" y="501" text-anchor="middle">N</text></g></svg></div>
+<div class="view" id="past" hidden><svg id="photo" viewBox="215 170 470 400" role="img" aria-label="Aerial photos of the land in 1956 and today, with the plot boundaries">
+<image href="img/now-hd.jpg" width="1000" height="800"/><clipPath id="ph-clip"><rect id="ph-rect" x="0" y="0" width="450" height="800"/></clipPath><image id="ph-old" clip-path="url(#ph-clip)" href="img/1956.jpg" width="1000" height="800"/>
+<g fill="#edcf6d" fill-opacity=".28" stroke="#edcf6d" stroke-width="1.8" stroke-dasharray="5 4"><path d="M492 354L556 354 550 366 526 377 504 367Z"/><path d="M592 362L635 363 638 382 594 386Z"/><path d="M552 392L632 386 640 404 566 420Z"/></g><g id="ph-lines" fill="none" stroke="#fff" stroke-width="2.4"></g><path d="M228 396L420 274" fill="none" stroke="#c9c2ad" stroke-width="2.6" stroke-dasharray="4 7"/>
+<text x="418" y="425">House</text><text x="388" y="238">Valley strip</text><text x="500" y="300">Roadside field</text><text x="645" y="400" text-anchor="end">Old fields</text><text x="455" y="520">Pine forest</text></svg>
+<i id="cmp-line"></i><div class="over cmp"><p><span>1956</span><span>2024</span></p><input type="range" id="cmp" min="0" max="100" step="0.1" value="50" aria-label="Slide between the 1956 and the 2024 photo"></div></div>
+<div class="over tl"><div class="seg" id="mode" role="group" aria-label="View"><button data-v="3d" aria-pressed="true">3D model</button><button data-v="map" aria-pressed="false">Plan map</button><button data-v="1956" aria-pressed="false">1956</button></div></div>
+<div class="over tr"><button class="tool" id="z-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="tool" id="z-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="tool" id="z-all" aria-label="Show the whole land" title="Show the whole land"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="tool" id="opts" aria-label="View options" title="View options" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM4 13.500l8 4.500 8-4.500"/></svg></button></div>
+<div class="over pop" id="pop" hidden><h3>Look from</h3><div class="seg" id="t3-view"><button data-v="all" aria-pressed="true">The side</button><button data-v="top" aria-pressed="false">Above</button></div>
+<h3>Ground</h3><div class="seg" id="t3-map" role="group" aria-label="Ground"><button data-v="photo" aria-pressed="true">Aerial photo</button><button data-v="topo" aria-pressed="false">Contours</button></div>
+<p class="small" id="t3-key" hidden>Thin lines are half a metre apart, brown lines 1 m, and dark lines 5 m. Numbers are metres above sea level, and their tops point uphill. Red lines are your boundaries. Trees and plants are hidden so you can read the ground.</p>
+<div style="margin-top:8px"><button class="sw" id="t3-lab" aria-pressed="true">Labels</button><button class="sw" id="t3-tall" aria-pressed="false">Double the heights</button><button id="t3-plan" aria-pressed="true" hidden>Finished plan</button></div></div>
+<div class="over bl" id="when"><div class="seg" id="st-land" role="group" aria-label="Show the land"><button data-v="0" aria-pressed="false">Today</button><button data-v="1" aria-pressed="true">Finished plan</button></div></div>
+</div>
+<div class="panel" id="panel"><div class="tabs"><div class="seg" id="ptabs" role="group" aria-label="Panel"><button data-v="places" aria-pressed="true">Places</button><button data-v="storm" aria-pressed="false">Storm</button></div></div>
+<div id="p-places"><ol class="places" id="pm-key"></ol>
+<details><summary>Sources and limits</summary><p class="small">An illustration to plan with, not a building drawing. Swales, pond and dam sit where the terrain analysis put them. Trees, shrubs, seedling beds, the silt basin and the spillway are placed by eye. New plants are drawn larger than life on the plan map, and as they might look after some years of growth in 3D. Plot lines: land registry. On the slope, the paved road seems to run just inside your registered boundary, so check that line in your deeds.</p><p class="small">In the 1956 view, white lines are your three land parcels and the pink line is the house plot. Yellow patches look cultivated in 1956 and were traced by eye. The dotted line is a disused irrigation channel. The old photo is from the 1956-57 American flight, © <a href="https://www.ign.es" rel="noopener">Instituto Geográfico Nacional</a>, CC BY 4.0.</p><p class="small">The hills are true to scale unless you double the heights. They come from the national laser survey flown in 2023 and 2024, which has a height every 50 cm, thinned here to about one a metre. The photo is the national aerial survey (PNOA) of June 2024, which shows 25 cm of ground per pixel, © <a href="https://www.ign.es" rel="noopener">Instituto Geográfico Nacional</a>, CC BY 4.0.</p><p class="small">Trees over about 1 m, and the shapes and heights of the houses, were measured from the national laser survey of August 2023, which has about 5 points per square metre (PNOA LiDAR, © <a href="https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura" rel="noopener">Instituto Geográfico Nacional</a>, CC BY 4.0). Trees may have grown since. Smaller bushes were picked out from the June 2024 photo, so their heights are estimates. The kind of tree is a guess from shape, size and colour, and trees that touch may be counted as one or split. The laser shows the row of cypresses by the entrance, but not every trunk, so some were placed in between. Walls of houses are plain, because the survey only sees roofs well.</p><p class="small">The finished plan leaves out one large pine, about 11 m tall with a crown about 13 m wide, that stands over the dam line. It could be two trees grown together, so check its trunk on site. Swales and pond are drawn full unless a storm is running.</p></details></div>
+<div id="p-storm" hidden><h2>Run a storm over it</h2><p>The rain falls within three hours. Then you see three more hours of water running, soaking in and spilling over.</p>
+<div class="fld"><b>Rain</b><div class="seg" id="st-mm"><button data-v="20" aria-pressed="false">20 mm</button><button data-v="50" aria-pressed="false">50 mm</button><button data-v="100" aria-pressed="true">100 mm</button><button data-v="150" aria-pressed="false">150 mm</button></div></div>
+<div class="fld"><b>Ground before the storm</b><div class="seg" id="st-cn"><button data-v="57" aria-pressed="false">Dry</button><button data-v="75" aria-pressed="true">Average</button><button data-v="88" aria-pressed="false">Already wet</button></div></div>
+<div class="play"><button class="btn" id="st-go">Play storm</button><button class="btn quiet" id="st-end" hidden>Clear the water</button></div><input type="range" id="st-t" min="0" max="360" step="1" value="0" aria-label="Time in the storm"><span id="st-clock">Not started</span>
+<p id="st-say" role="status"></p>
+<table id="st-tab" hidden><thead><tr><th scope="col">At this moment</th><th scope="col">Today</th><th scope="col">Plan</th></tr></thead><tbody></tbody></table>
+<details><summary>How this works, and what it can’t tell you</summary><p class="small">A computer calculated these storms beforehand on the laser heights, about one metre a square. It uses a standard estimate of how much rain runs off for each kind of ground (curve numbers 57, 75 and 88). The swales are 581, 579 and 577 m lines holding 31 m³ in all. Each spills over a stone sill in its middle, A into B and B into C. The pond holds 55 m³, starts empty, and has a 4 m spillway round the north end of its dam.</p><p class="small">These are guesses until someone checks them on site: how fast the ground soaks up rain, how fast the swales drain (15 mm an hour), and the exact shape of the spillway. Different soil could easily halve or double the water. Road drains are treated as blocked, water from beyond the edge of the model is left out, and the dam never gives way here, though a real one can. The white dots show which way water goes, not its true speed. Use this to compare ideas. It does not replace the engineer who has to size the dam and spillway.</p></details></div>
+</div></div></section>
+
+<section id="v-water" hidden>
+<div class="band rain"><div class="in"><div><h1>Your land gets rain worth catching</h1><p>About 330 mm in an average year, with a dry July and the wettest months from September to December. Everything on this land should be ready before the autumn rain.</p>
+<div class="big"><div><b>6,600 m³</b><span>falls on your three land parcels in a year. The goal is to keep it from running off to the road.</span></div><div><b>150 m³</b><span>could come off the house roof, enough to water the garden and many young plants.</span></div><div><b>400 m³</b><span>lands in a single 20 mm storm, which is when basins and walls earn their keep.</span></div></div></div>
+<div><h3 style="margin-bottom:12px">Average rain each month, in mm</h3><div class="months" id="months"></div><p class="small">Estimates from a <a href="https://power.larc.nasa.gov/" rel="noopener">NASA climate model</a>, 2001 to 2025, averaged over a wide area. A gauge in the garden will tell you more. Roof figure assumes about 590 m² of ground floor and 80% capture.</p></div></div></div>
+<div class="band"><div class="in"><h2>A pond in the hollow, swales on the open slope</h2>
+<p>The land is a rounded spur. Rain spreads out thinly across the open slope, which suits swales. On your land it gathers in one place only, a hollow behind the house, and that is where a pond gets the most water.</p>
+<div class="duo"><div class="pin-l"><div class="frame"><div class="over tl" style="right:auto"><div class="seg" id="wr"><button data-w="relief" aria-pressed="true">Relief</button><button data-w="now" aria-pressed="false">Photo</button></div></div><svg class="photo wmap" id="wmap" viewBox="318 322 350 208" role="img" aria-label="Relief map with three proposed swales, a pond and low dam in the hollow, and the runoff hollow behind the house">
+<image id="wm-img" x=".6" y="2.1" href="img/relief.jpg" width="1000" height="800"/>
+<polygon points="340,400 341,399 351,390 361,382 367,376 372,372 388,358 399,352 415,345 438,336 456,335 499,334 538,335 619,342 625,343 633,342 635,353 637,363 641,382 650,432 633,434 565,445 546,447 521,451 497,456 434,475 411,485 405,477 375,452 364,444 353,436 324,415" fill="none" stroke="#fff" stroke-width="1.8"/>
+<polygon points="392,439 372,422 361,413 348,400 369,377 370,378 392,399 395,395 403,403 399,407 412,419" fill="#a81f45" fill-opacity=".45" stroke="#fff" stroke-width="1"/>
+<polyline transform="translate(.6 2.1)" points="462,494 450,486 445,480 440,470.500 430,463.300 420,459 410,453 402,449 392,443.500 382,446 372,439 362,433 352,427.500 342,420 334,411" fill="none" stroke="#d3224f" stroke-width="3" stroke-dasharray="6 3" stroke-linecap="round"/>
+<polyline points="589.1,358.1 583.6,371.6 579.1,382.1 573.6,394.1 568.6,405.1 564.1,415.1 561.1,424.1 558.6,433.1 559.1,442.1 562.1,448.1" fill="none" stroke="#6b4d2a" stroke-width="2.4" stroke-dasharray="5 2.5"/>
+<g transform="translate(.6 2.1)" fill="none" stroke="#0d5f8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M492 423.4L496 420L505 415.3L512 413.8L525 412.6L539 414L551 418.3L554.5 419.1"/><path d="M487 389.2L496.5 386.8L505 385.6L524.5 387.2L537 387L547 389.5L563 398.2"/><path d="M494 360L501.5 363.8L504.5 364.6L525 367.4L535 367.2L552 368.9L567.5 375.1"/></g>
+
+<polygon points="425.1,470.4 432,470.1 439.8,471.5 441.6,469.7 441.6,467.6 437.3,461.1 435.5,454.3" fill="#2f9fc4" stroke="#fff" stroke-width="1.2" transform="translate(.6 2.1)"/><path transform="translate(.6 2.1)" d="M440.0,446.2L421.2,476.9" stroke="#17261f" stroke-width="3.6" stroke-linecap="round"/>
+<text x="488" y="428" text-anchor="end">Swale A</text><text x="483" y="393" text-anchor="end">Swale B</text><text x="490" y="364" text-anchor="end">Swale C</text><text x="574" y="418">Dirt road</text><text x="446" y="461">Pond</text><text x="419" y="480" text-anchor="end">Dam</text><text x="372" y="414" text-anchor="middle">House</text><text x="466" y="489">Runoff hollow</text><text x="560" y="333">Road</text>
+<path d="M326 520h28.8M326 517.500v5M354.800 517.500v5" stroke="#fff" stroke-width="1.6"/><text x="359" y="523">20 m</text></svg></div>
+<p class="small">North is up and the land falls towards the road. Contour lines are 1 m apart. Heights: national laser survey flown in 2023 and 2024, one every 50 cm (MDT50 cm), <a href="https://www.ign.es" rel="noopener">Instituto Geográfico Nacional</a>, CC BY 4.0. Lines were placed by computer analysis and nobody has checked them on site.</p></div>
+<div><div class="seg wtabs" id="wtabs" role="group" aria-label="Details"><button data-v="swales" aria-pressed="true">Swales</button><button data-v="pond" aria-pressed="false">Pond</button><button data-v="safe" aria-pressed="false">Safety</button><button data-v="dig" aria-pressed="false">Checks</button></div>
+<div class="warn"><b>Get the dam designed first</b><p>It would stand about 30 m above an occupied house, so an engineer has to size the dam and its spillway.</p></div>
+<div id="w-swales"><svg class="sec" viewBox="0 0 640 300" style="margin-top:12px" role="img" aria-label="Cross-section of a swale: a level ditch with the soil heaped on the downhill side and shrubs planted on the bank"><path d="M0 110L235 143Q250 188 300 190T352 160Q400 108 455 160L500 180L640 200V300H0Z" fill="#b2946a"/><path d="M246 168Q262 189 300 190T350 164Z" fill="#3f94a8"/><path d="M262 205q38 50 120 55M300 205q30 34 100 38" fill="none" stroke="#2f7f98" stroke-width="4" stroke-dasharray="8 7"/><path d="M401 136v-22" stroke="#4a3a28" stroke-width="6"/><path d="M362 112q-8-52 40-56t44 54q-42 22-84 2z" fill="#2f5f45"/><text x="20" y="92">Runoff arrives</text><text x="20" y="40">Ditch 1 m wide, 30 cm deep</text><text x="462" y="120">Shrubs</text><text x="410" y="282">Water soaks in</text></svg><p>Plant it as soon as it is dug, from November to February. Mastic, kermes oak and buckthorn go on top of the bank, one every 2 m. Rosemary, thyme and esparto grass go along its outer foot, where roots hold the loose soil. More esparto on the uphill lip slows the water and catches silt. Keep plants off the stone sill and the strip below it, or they will block the overflow. Leave the ditch floor to grass.</p><div class="rows" id="wr-swales"></div></div>
+<div id="w-pond" hidden><div class="rows" id="wr-pond"></div></div><div id="w-safe" hidden><div class="rows" id="wr-safe"></div></div>
+<div id="w-dig" hidden><h3 style="margin-top:20px">Before you dig</h3><ol><li>Dig four test holes, one on each swale line and one at the pond. If you hit rock above 40 cm on a line, lay stone or brush there instead.</li><li>Fill a hole with water twice. If the second fill is still there next day, the soil drains too slowly for a swale.</li><li>Wait for the spring plant survey. The slope may hold rare plants that digging would destroy.</li><li>Ask the town hall about earthworks, and the water authority about the pond. It would sit in a natural drainage line, so get the answer in writing.</li><li>Peg the lines with a laser or A-frame level. A map cannot give you a truly level ditch.</li></ol></div>
+<p class="small">Runoff figures assume average scrub on limestone soil (curve number 75). Real soil can easily halve or double them.</p></div></div></div></div></section>
+
+<section id="v-planting" hidden><div class="band"><div class="in"><h1>A plan, area by area</h1><p>Small and cheap first. Leave most of the slope alone while you learn what it is already doing.</p><div class="areas" id="l-land"></div></div></div>
+<div class="band" style="padding-top:8px"><div class="in two"><div><h2>Plant what already grows nearby</h2><p>All of these were recorded within a few kilometres since 2000, so they suit the climate and soil.</p><div class="rows" id="plants"></div></div><div><h2>Who might turn up</h2><p>Animals with the most telling local records. A pond, a hedge and rough grass would serve nearly all of them.</p><div class="rows" id="animals"></div></div></div>
+<div class="in"><p class="small" style="margin-top:20px">Numbers in brackets are records, out of 14,916 in a box of about 8 by 9 km around the land, from <a href="https://www.gbif.org" rel="noopener">GBIF</a>. Counts show where people looked as much as what is common. None of this confirms a species on your own land. Planting advice comes from established practice and has not been checked for your land.</p></div></div></section>
+
+<section id="v-species" hidden><div class="band"><div class="in"><h1>Species of the valley</h1><p>What lives here, what is hanging on, what has gone and what to keep out. Open one to see what it means for your own plots.</p>
+<div class="find"><input id="q-species" type="search" placeholder="Search species" aria-label="Search species"><select id="f-fit" aria-label="On my land"></select><select id="f-group" aria-label="Group"></select><select id="f-hab" aria-label="Habitat"></select><select id="f-stat" aria-label="Status"></select></div><p class="small" id="n-species" aria-live="polite"></p><div class="tiles" id="l-species"></div></div></div>
+<footer><div class="in"><p class="small">Photos are cropped from openly licensed photos on iNaturalist. Open a species to see its photographer and licence. Some licences do not allow commercial use. Researched 29 December 2026. Where an entry says “general knowledge”, the point comes from established ecology or practice and has not been checked for your land.</p></div></footer></section>
+<dialog id="spd" aria-labelledby="sp-h"><button class="tool x" id="spx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="spb"></div></dialog>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const U={
+dec:['Regional species decree'],
+vil:['Town council, environment'],
+gyp:['Town council report'],
+step:['Steppe bird monitoring 2017'],
+umh:['University study'],
+lic:['Site species list'],
+mar:['Local tourism guide'],
+gua:['Regional tourism guide'],
+aca:['Local encyclopedia entry'],
+rey:['Water authority report'],
+maes:['Maestre lab review','https://maestrelab.com/wp-content/uploads/2015/10/JAE2011c.pdf']};
+U.ins=['Local nature blog, 2010'];
+const src=k=>k&&U[k]&&!U[k][1]?esc(U[k][0]):k&&U[k]?`<a href="${esc(U[k][1])}" rel="noopener">${esc(U[k][0])}</a>`:'General knowledge';
+
+// species: name, latin, group, habitat, status, note, source
+const T='Trees and shrubs',H='Herbs and grasses',B='Birds',M='Mammals',W='Fish and amphibians',I='Insects';
+const mt='Mountain',fm='Farmland and steppe',rv='River and springs',st='Salt and gypsum';
+const here='Here now',rare='Scarce or threatened',gone='Gone or occasional',inv='Invasive, remove';
+const SP=[
+['Holm oak, carrasca','Quercus rotundifolia',T,mt,here,'The backbone of the old forest. Sow acorns or plant one-year seedlings in autumn, on north slopes and deeper soil, always with a guard.','gua'],
+['Yew, tejo','Taxus baccata',T,mt,rare,'A relic of cooler times, with a well-known grove in the nearby mountains. Only for shady, moist mountain sites.','gua'],
+['Manna ash and maple','Fraxinus ornus, Acer granatense',T,mt,here,'Broadleaf trees of shaded mountain slopes. Good companions for oak where moisture lingers.'],
+['Aleppo pine','Pinus halepensis',T,mt,here,'Fast and drought-hardy, planted widely. Dense even stands burn hard and shade out oak, so thin and diversify them.'],
+['Mastic, lentisco','Pistacia lentiscus',T,fm,here,'One of the most reliable shrubs in regional planting trials. Berries feed autumn birds.','maes'],
+['Kermes oak, coscoja','Quercus coccifera',T,fm,here,'A tough evergreen thicket that resprouts after fire. Excellent cover for rabbits and partridge.','maes'],
+['Junipers, enebro and sabina','Juniperus oxycedrus, J. phoenicea',T,fm,here,'Slow, long-lived and suited to thin limestone soil. Thrushes spread the seed.','maes'],
+['Wild olive and blackthorn','Olea europaea, Prunus spinosa',T,fm,here,'Hedge plants with fruit and thorny nesting cover. Blackthorn needs the cooler, deeper spots.'],
+['White poplar and willow','Populus alba, Salix spp.',T,rv,here,'Riverbank trees that strike easily from winter cuttings where roots reach water.'],
+['Tamarisk, taray','Tamarix spp.',T,rv,here,'Handles salt, flood and drought. Tamarisk thickets are a protected habitat type at the nearby salt site.','dec'],
+['White rockrose, estepa blanca','Halimium atriplicifolium',T,mt,rare,'Only 80 plants were counted in the nearby mountains in 2018. A plant to report, not to collect.','dec'],
+['Esparto grass','Stipa tenacissima',H,fm,here,'Its tussocks catch runoff and shelter seedlings. Plant beside them and never clear them.','maes'],
+['Mountain sage','Salvia blancoana',H,mt,here,'An aromatic plant of the nearby mountains. A strong nectar source for a home herb bed.','mar'],
+['Thyme, rosemary and lavender','Thymus, Salvia rosmarinus, Lavandula',H,fm,here,'Pioneer scrub that feeds pollinators and hides oak seedlings from browsing.'],
+['Sea-lavender, acelga de salobral','Limonium supinum',H,st,rare,'A specialist of salty ground and a conservation priority at a nearby microreserve.','vil'],
+['Gypsum soapwort, jabonera','Gypsophila struthium',H,st,rare,'Grows only on gypsum. If you find it, you have special ground: leave it unploughed and unplanted.','vil'],
+['Lebanese germander, zamarrilla','Teucrium libanitis',H,st,rare,'A small aromatic endemic of southeast Spain’s gypsum outcrops.','vil'],
+['Gypsum rockrose','Helianthemum squamatum',H,st,rare,'A silvery gypsum specialist that depends on intact soil crusts.','gyp'],
+['Glasswort and saltbush','Salicornia, Suaeda, Atriplex',H,st,here,'The crimson autumn carpet of the saltland. Returns by itself when salty water is allowed to stand.'],
+['Common reed, carrizo','Phragmites australis',H,rv,here,'Nesting cover for warblers. It chokes the narrow drainage canals, so managing it in patches suits everyone.','rey'],
+['Great bustard, avutarda','Otis tarda',B,fm,rare,'Vulnerable in the regional catalogue. Needs wide, quiet cereal land with fallow.','step'],
+['Little bustard, sisón','Tetrax tetrax',B,fm,rare,'Declining across Spain. Long fallows full of insects are what its chicks need.','step'],
+['Black-bellied sandgrouse, ortega','Pterocles orientalis',B,fm,rare,'Monitored in the area. Survey reports flagged a negative trend.','step'],
+['Pin-tailed sandgrouse, ganga','Pterocles alchata',B,fm,rare,'Flies daily to drink. Shallow, open-edged water points help.','step'],
+['Lesser kestrel, cernícalo primilla','Falco naumanni',B,fm,rare,'Reintroduced in the area. Nests in old farm roofs and boxes, and hunts grasshoppers over unsprayed fields.','aca'],
+['Golden and Bonelli’s eagles','Aquila chrysaetos, A. fasciata',B,mt,rare,'Both are listed for the nearby mountains. They need rabbits, quiet cliffs and safe power lines.','dec'],
+['Eagle owl, búho real','Bubo bubo',B,mt,here,'Listed for the nearby mountains. A sign that rabbits and cliffs are in good order.','dec'],
+['Hoopoe and bee-eater','Upupa epops, Merops apiaster',B,fm,here,'Easy first indicators. Hoopoes use holes in old trees and walls, and bee-eaters use earth banks.','lic'],
+['Griffon vulture','Gyps fulvus',B,mt,here,'Back in the mountains after a local reintroduction project. Carcass rules decide where it can feed.'],
+['European rabbit','Oryctolagus cuniculus',M,fm,here,'The keystone prey animal, and a crop pest in places. Build brush refuges only where neighbours will not suffer.','aca'],
+['Wildcat and genet','Felis silvestris, Genetta genetta',M,mt,rare,'Recorded in the nearby mountains. Both follow scrub corridors and rodents.','aca'],
+['Six cave bats','Miniopterus, Myotis, Rhinolophus',M,mt,rare,'Six protected bat species use the nearby mountains. Keep caves undisturbed, and give them water and hedges to follow.','dec'],
+['Wild boar','Sus scrofa',M,mt,here,'Turns soil and spreads seed, and uproots young plantings. Protect new trees.','aca'],
+['Iberian ibex','Capra pyrenaica',M,mt,here,'Has spread through the inland mountains. Browses scrub, which helps reduce fuel but can hit seedlings.'],
+['Iberian lynx','Lynx pardinus',M,mt,gone,'Being released in the southeast of Spain. A long-term hope that depends on rabbits, corridors and safe roads.'],
+['Fartet','Aphanius iberus',W,st,rare,'An endangered small fish. The local isolated population is described as genetically distinct, so never move fish between waters.','umh'],
+['Natterjack and spadefoot toads','Epidalea calamita, Pelobates cultripes',W,fm,here,'Breed in shallow pools that dry out in summer. A temporary pond is better for them than a permanent one.','lic'],
+['Midwife toad and parsley frog','Alytes obstetricans, Pelodytes',W,rv,rare,'Old irrigation tanks and drinking troughs are often their last homes. Add a ramp so they can climb out.','lic'],
+['Wild bees and butterflies','Apoidea, Lepidoptera',I,fm,here,'Leave bare earth banks, dead stems and flowering margins. Results show within a season.'],
+['Oil beetles and stick insects','Berberomeloe majalis, Leptynia hispanica',I,st,here,'A citizen survey nearby photographed over 120 invertebrate species.','ins'],
+['Giant cane, caña','Arundo donax',H,rv,inv,'Fills riverbanks, drinks heavily and burns. Cutting alone fails: cover the stumps or dig out the rhizomes, then replant at once.'],
+['Tree of heaven','Ailanthus altissima',T,rv,inv,'Suckers when cut. Tackle young plants early, and ask the park team about treatment.'],
+['Prickly pear and agave','Opuntia, Agave',T,fm,inv,'Common old garden escapes near farmhouses. Remove whole pads, since every piece roots.']
+].map((a,i)=>({id:'sp-'+a[1].toLowerCase().replace(/[^a-z]+/g,'-').slice(0,40),t:'species',name:a[0],sub:a[1],group:a[2],hab:a[3],stat:a[4],note:a[5],src:a[6]}));
+
+// how each species fits the land: places (s slope, o old fields, f roadside field, v valley strip, g garden, w pond and swales, h road hedge), advice
+const PLACES={s:'Open slope',o:'Old fields',f:'Roadside field',v:'Valley strip',g:'House garden',w:'Pond and swales',h:'Road hedge'};
+[
+['osf','Plant November to February. A few in the deepest soil of the old fields, under the field pines and along the forest edge.'],
+['','Leave it out. Your slope is too dry and sunny.'],
+['','Leave them out. Your slope faces too much sun and drought.'],
+['','Do not plant it. It arrives by itself. Keep the pines already in the roadside field.'],
+['ohwf','Plant November to February, 1 to 2 m apart in clumps, in the hedge or on swale banks.'],
+['ohwf','Plant November to February. The main shrub for the old fields and the hedge.'],
+['os','Plant November to February, in full sun and thin soil. Slow, so protect them for years.'],
+['hv','Plant wild olive November to February in the hedge. Blackthorn only suits the deeper soil of the strip.'],
+['','Leave them out. The hollow is dry most of the year and roots near the dam are a danger.'],
+['','Leave it out. You have no salty or wet ground that needs it.'],
+['s','Look for it in spring. If you find it, tell the wildlife service and do not dig there.'],
+['sw','Already the slope’s best soil holder. Also good along both edges of the swales. Protect every tussock and plant oaks on its north side.'],
+['g','Plant November to February in a sunny, well-drained herb bed, from a nursery.'],
+['hswg','Plant rosemary in the hedge and at the foot of the swale banks November to February. On the slope, let wild thyme and lavender spread.'],
+['','Not for your land. It needs salty ground.'],
+['s','Look for it before any digging. It would mean gypsum soil, which should stay untouched.'],
+['s','Look for it before any digging. It would mean gypsum soil, which should stay untouched.'],
+['s','Look for it before any digging. It would mean gypsum soil, which should stay untouched.'],
+['','Not for your land. It needs salty ground.'],
+['','Do not plant it. It would fill a small pond.'],
+['','Not likely here. It needs wide, open cereal land.'],
+['','Not likely here. It needs wide, open fallow.'],
+['','Not likely here. Your slope is too small and closed in.'],
+['','Not likely here. It may drink at open water elsewhere in the valley.'],
+['g','May hunt over the meadow. A nest box is only worth it if a colony is close, so ask first.'],
+['','May pass overhead. Rabbits on the slope are what would interest them.'],
+['s','May hunt here at night. Keep the slope dark and quiet.'],
+['fgv','Likely, with 41 hoopoe and 37 bee-eater records nearby. Keep old trees, wall holes and short grass.'],
+['','May pass overhead. Nothing to do on the ground.'],
+['so','Expect them, with 670 records nearby. Guard every young plant.'],
+['s','Genets may follow the forest edge. Leave scrub and brush piles there.'],
+['gw','Pond, hedge and garden can feed them. Put bat boxes on the house, away from lights.'],
+['s','Expect them, with 152 records nearby. Guard plants, and expect rooting around damp ground.'],
+['s','May browse the upper slope. Tall guards on oaks help.'],
+['','Not here now.'],
+['','Never add fish. Your pond should stay fish-free for toads.'],
+['w','The pond’s best hope: 394 natterjack records nearby. Keep one very shallow edge and let it dry in late summer.'],
+['wg','May use a small tank or trough. Add a ramp.'],
+['fsgv','Quickest result of all. Mow the meadow once, in late summer, and leave some bare earth.'],
+['s','Look in spring. Leave dry grass and bare patches unsprayed.'],
+['','Remove it if it turns up in the hollow or along the old channel.'],
+['','Pull seedlings as soon as you see them.'],
+['','Remove it from the garden edge before it spreads to the slope.']
+].forEach((a,i)=>{SP[i].at=a[0];SP[i].fit=a[1]});
+
+const L=(id,name,stat,note,dl)=>({id,t:'land',name,stat,note,dl});
+const LA=[
+L('la-house','House and garden','Start this winter','The mature trees around the house are the best habitat on the plot. Keep them, and make this the lush, busy corner.',{'Do':'Send roof water to a tank for the garden. Measure the gutters too: they may be high enough to pipe roof water to the pond without a pump. Add boxes for little owl and bats, and a hedgehog gap in fences.','Why here':'You can watch it, water it and show it to guests.','Take care':'Keep planting sparse close to the walls for fire safety.'}),
+L('la-fields','The three old fields','First planting trial','Patches that seem to have been worked in 1956 probably have the deepest soil on the slope, so plants stand the best chance there.',{'Do':'Plant 20 shrubs in each: 60 in all, half with microcatchments. Tag them and count again in October.','Plants':'Kermes oak, mastic, buckthorn and juniper, with a few holm oaks in the deepest soil.','First':'Dig one test hole in each patch to check that the soil is there.'}),
+L('la-water','Swales and pond','Drainage first, then dig','A pond in the hollow where runoff already gathers, and three level ditches across the open slope beside it.',{'Do':'Have the drainage past the house checked. Meanwhile, dig the first 20 m of swale A and watch it through a wet season.','Then':'Have a low dam designed, about 80 cm of water at most. Build the spillway first, then the bank, in dry weather. Add B and C last.','Never':'Raise the dam later without a new design, or send swale water west into the hollow.'}),
+L('la-slope','The open slope','Watch for a year','Thin limestone scrub can look empty and still be rich in orchids, butterflies and wild bees. Do not plough, spread compost or plant it all.',{'Do':'Lay brush or stone lines where water cuts, and steer walkers to the one existing path.','Survey':'Walk it with a botanist between March and May.','Later':'Let the planted patches spread outwards.'}),
+L('la-road','The road edge','Ask before planting','A low mixed hedge would catch runoff and shelter the slope from the road.',{'Do':'Plan a hedge of rosemary, mastic, kermes oak and wild olive.','First':'Ask where the 10 m drovers’ road runs. Its edge has never been officially marked.','Bonus':'Drovers’ roads can bring sheep. Ask who still grazes here.'}),
+L('la-forest','The forest side','Make an ally','The hill behind is mapped as pine with some young holm oak. Your land can be the open, flowery edge that such forest lacks.',{'Do':'Leave the upper strip open as a gentle transition, with a few oaks and no pines.','Ask':'The forest office about thinning and joint work.','Why':'100 ha of public forest gives your small plot a reach it could never have alone.'})];
+LA.splice(1,0,
+L('la-strip','The valley strip','Use the tap here','Almost dead flat, about 568 m up, with valley soil that is probably the deepest you own. In 1956 it was cropped, with trees along it. Today it has a few trees and a lot of bare earth.',{'Do':'Sow a cover crop and keep the existing trees. Add almond, olive or old fruit varieties in rows, with a flowering margin.','With tap water':'Raise native seedlings here for the slope, so you are not buying plants every winter.','No swales':'It falls less than half a metre from end to end. Ground cover will hold more rain than ditches.'}),
+L('la-field','The roadside field','A bridge for wildlife','A long, narrow field between two roads. It links the garden trees to the valley floor, and has pines at the western end.',{'Do':'Let it become a flower meadow, mown once in late summer, with shrubs in clumps. Keep the pines and slip a few holm oaks in beneath them.','Why here':'It is easy to reach and seen by everyone who passes. A good place for a small sign.','Take care':'The drovers’ road runs beside it. Ask about its edge before planting a boundary.'}));
+const LIC={'CC-BY':['CC BY 4.0','by/4.0/'],'CC-BY-SA':['CC BY-SA 4.0','by-sa/4.0/'],'CC-BY-NC':['CC BY-NC 4.0','by-nc/4.0/'],CC0:['public domain','zero']};
+// species photos: what is shown, photographer, licence, iNaturalist photo number; files are img/sp/<card id>.jpg
+const PH={/*PHOTOS*/
+"sp-quercus-rotundifolia":["Holm oak acorns", "Daniel Capilla", "CC-BY-SA", 3614097],
+"sp-taxus-baccata":["Yew with red arils", "Santiago Martín-Bravo", "CC-BY", 101665099],
+"sp-fraxinus-ornus-acer-granatense":["Manna ash in flower", "Drepanostoma", "CC-BY", 32081360],
+"sp-pinus-halepensis":["Aleppo pine", "Katja Schulz", "CC-BY", 2876875],
+"sp-pistacia-lentiscus":["Mastic berries", "Don Loarie", "CC-BY", 27035676],
+"sp-quercus-coccifera":["Kermes oak with an acorn", "Thomas Koffel", "CC-BY", 6364053],
+"sp-juniperus-oxycedrus-j-phoenicea":["Prickly juniper", "ikernf", "CC0", 5981995],
+"sp-olea-europaea-prunus-spinosa":["Blackthorn sloes", "Eric Verna", "CC-BY-SA", 9825121],
+"sp-populus-alba-salix-spp-":["White poplar leaves", "Daniel Capilla", "CC-BY-SA", 3876320],
+"sp-tamarix-spp-":["French tamarisk", "Julien Renoult", "CC-BY", 3505295],
+"sp-halimium-atriplicifolium":["White rockrose in flower", "Carlos Bernal", "CC-BY-NC", 86135642],
+"sp-stipa-tenacissima":["Esparto grass tussock", "Jon Mortin", "CC-BY", 13863376],
+"sp-salvia-blancoana":["Blanco’s sage", "Sergio Picó", "CC-BY-NC", 42800447],
+"sp-thymus-salvia-rosmarinus-lavandula":["Common thyme in flower", "Mattia Menchetti", "CC-BY", 3420775],
+"sp-gypsophila-struthium":["Gypsum soapwort", "jaimebraschi", "CC-BY-NC", 94046129],
+"sp-helianthemum-squamatum":["Gypsum rockrose in flower", "Sandy Rae", "CC-BY", 51688486],
+"sp-salicornia-suaeda-atriplex":["Shrubby glasswort", "Josep Gesti", "CC-BY-SA", 24879016],
+"sp-phragmites-australis":["Common reed", "Katja Schulz", "CC-BY", 6032921],
+"sp-otis-tarda":["Great bustard, male", "Carles Pastor", "CC-BY-SA", 5693515],
+"sp-tetrax-tetrax":["Little bustard, male", "Claudia Komesu", "CC-BY-NC", 5465855],
+"sp-pterocles-orientalis":["Black-bellied sandgrouse", "Jesús Porrero Bastante", "CC-BY-NC", 28749649],
+"sp-pterocles-alchata":["Pin-tailed sandgrouse", "Jesús Porrero Bastante", "CC-BY-NC", 28749450],
+"sp-falco-naumanni":["Lesser kestrel, male with prey", "Carles Pastor", "CC-BY-SA", 5702006],
+"sp-aquila-chrysaetos-a-fasciata":["Bonelli’s eagle", "karim Attouche", "CC0", 91859987],
+"sp-bubo-bubo":["Eagle owl", "gerhard_rott", "CC-BY-NC", 33254916],
+"sp-upupa-epops-merops-apiaster":["Hoopoe", "Carles Pastor", "CC-BY-SA", 5669857],
+"sp-gyps-fulvus":["Griffon vulture", "Carles Pastor", "CC-BY-SA", 5693818],
+"sp-oryctolagus-cuniculus":["European rabbit", "Donald Hobern", "CC-BY", 338152],
+"sp-felis-silvestris-genetta-genetta":["European wildcat", "javielorriaga", "CC-BY-NC", 20947746],
+"sp-miniopterus-myotis-rhinolophus":["Schreiber’s bats", "Julien Renoult", "CC-BY", 14816450],
+"sp-sus-scrofa":["Wild boar", "Antonio Rodriguez Sinovas", "CC-BY-NC", 1860655],
+"sp-capra-pyrenaica":["Iberian ibex", "Michael Bakker Paiva", "CC-BY", 29776018],
+"sp-lynx-pardinus":["Iberian lynx", "Jose Guerra", "CC-BY-NC", 41637008],
+"sp-aphanius-iberus":["Fartet", "Enric Capalleras", "CC-BY-NC", 38564243],
+"sp-epidalea-calamita-pelobates-cultripes":["Natterjack toad", "Julien Renoult", "CC-BY", 3249140],
+"sp-alytes-obstetricans-pelodytes":["Midwife toad, male carrying eggs", "franciscodocampo", "CC-BY", 38483189],
+"sp-apoidea-lepidoptera":["Spanish gatekeeper butterfly", "Benoit NABHOLZ", "CC-BY-SA", 5508577],
+"sp-berberomeloe-majalis-leptynia-hispanica":["Red-striped oil beetle", "Robert Schaub", "CC-BY-NC", 29952381],
+"sp-arundo-donax":["Giant cane", "Jon Mortin", "CC-BY", 32230993],
+"sp-ailanthus-altissima":["Tree of heaven", "Naturalista", "CC-BY", 38320395],
+"sp-opuntia-agave":["Prickly pear", "Don Loarie", "CC-BY", 27282954],
+"sp-teucrium-libanitis":["Lebanese germander flower head", "fran86", "CC-BY-NC", 146671166],
+"sp-limonium-supinum":["Sea-lavender flowers", "Carlos Jiménez", "CC-BY", 529914911]
+};
+
+const WAT=[
+['Swale A, 46 m','On the 581 m contour, at the top. It stops about 3 m short of the dirt road. Let it spill over a stone sill in the middle, down to swale B, and never at the western end.'],
+['Swale B, 55 m','On the 579 m contour, 14 m downhill, and also about 3 m short of the dirt road. It takes what swale A lets go and passes it down to swale C over a stone sill in the middle.'],
+['Swale C, 53 m','On the 577 m contour, another 14 m down and just above a second old field. It takes the overflow from swale B. It stays about 17 m clear of the road. Give it a wide stone sill so big storms leave slowly.'],
+['The pond','In the hollow, at the spot you marked. The hollow is at its gentlest here, falling about 8%, and roughly 1.2 ha of hillside drains into it. That is over four times what swale A collects. The bed of the hollow is about 576.5 m up at the dam, some 30 m from the house plot.'],
+['A low dam, a dug floor','The V shape does suit a dam, but a low one. Hold water 80 cm above the hollow’s bed and take the soil for the bank from the pond floor. That gives about 55 m³, more than a 1 m dam on undug ground, with only 22 m³ of it held above ground level. The older, coarser height map had suggested 80 m³.'],
+['Why not higher','The hollow falls 8%, so water backs up only about 9 m behind an 80 cm dam. At 1.5 m the water would spread beyond your boundary towards the public forest, and a failure could send roughly 4 m³ a second towards the house. That is far more than a violent storm brings by itself.'],
+['How to build the bank','About 22 m long and 1.2 m high at the middle, which leaves 40 cm above the water. Slopes of 1 in 2 or gentler, a clay core set into firm ground, and soil packed in thin damp layers. No trees on it and no pipe through it. The soil here may be too thin and stony, so test it first.'],
+['Overflow comes first','A 100 mm storm could bring very roughly 500 m³, about nine times what the pond holds. Cut a stone-lined spillway at least 4 m wide into solid ground beside the bank, never over it. Make sure the channel past the house is open and strong before you start.'],
+['Have it designed','The dam would stand about 30 m above an occupied house. Ask an engineer for the design, and ask the water authority in writing whether a dam here needs its permission. Tell your insurer too.'],
+['Keep people safe','The deepest part would be about 1.3 m. If children or guests stay here, fence it or keep the dug floor shallower.'],
+['Catch the silt','Line a small basin with stone at the pond’s upper end, inside your boundary, where you can reach it with a spade. Clear it after every big storm, or the pond will fill with mud.'],
+['Let it dry out','Open water here loses far more to the sun than rain puts back. A pond that dries in late summer suits natterjack toads and newts. Do not use the tap to keep it full all year.'],
+['Protect the house','Below the pond, the hollow passes within about 3 m of the house plot. The pond catches the start of a storm but will not stop a big one. Line the pond with clay or a liner too, so that seepage does not travel down to the walls.'],
+['Not on the old floor','The level circle at 578.1 m matches a round threshing floor in the 1956 photo. It looks perfect for a pond, but it may count as heritage and would leak towards the house.'],
+['Watch the north-east corner','The 2023 to 2024 heights show what looks like a drain under the road, just outside that corner. About 10 hectares of hillside lead to it. If it blocks, water could stand there up to about 1.8 m deep, partly on your land, then run along the road towards the house entrance. Check that it exists, and keep it clear.'],
+['East end: no ditches','Beyond the dirt road the ground steepens past 16%. Use a small basin for each plant there.'],
+['How much they hold','About 0.2 m³ per metre, or 31 m³ in all. In the storm simulator on average ground, a 50 mm storm fills A and B. Their overflow then fills C about three quarters of the way, and bigger storms fill all three. Every swale needs a stone spillway.']];
+const PLN=[['Trees','Holm oak (57 records), with a few wild olives (53). Aleppo pine arrives by itself.'],['Tall shrubs','Kermes oak (67), prickly juniper (80), Phoenician juniper (38), Mediterranean buckthorn (35), mastic (25).'],['Low shrubs','Rosemary (123), white rockrose (79), grey-leaved rockrose (51), spike lavender (52), winter heath (37), thyme (59).'],['Grasses','Esparto (109) and Mediterranean false brome (79) hold the soil. Protect them where they stand.'],['When buying','Ask the nursery for certified stock from the right provenance region, and have them confirm it suits your site.'],['Remove on sight','Giant cane (67), agave (43) and tree of heaven (40) are all recorded nearby.']];
+const ANI=[['Pond life','Natterjack toad (394), sharp-ribbed newt (290) and spiny toad (25). Strong reasons for a fish-free pond that can dry out.'],['Birds','Little owl (47), woodlark (44), hoopoe (41), bee-eater (37) and turtle dove (29), a species in steep decline.'],['Mammals','Rabbit (670), boar (152), fox (137), garden dormouse (49), hedgehog (24). Guard young plants from the first two.'],['Reptiles','Ladder snake (60), Montpellier snake (51), large psammodromus lizard (28). Stone piles and old walls suit them.'],['Butterflies','Striped grayling (300) and Spanish gatekeeper (157) live in dry grass, so do not tidy it all away.'],['One to report','Barbary sheep (29), an introduced animal that browses hard.']];
+
+const pressed=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+const rows=a=>a.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
+// species
+const fill=(id,first,a)=>$(id).innerHTML=`<option value="">${first}</option>`+[...new Set(a)].map(x=>`<option>${x}</option>`).join('');
+fill('f-group','All groups',SP.map(o=>o.group));fill('f-hab','All habitats',SP.map(o=>o.hab));fill('f-stat','Any status',SP.map(o=>o.stat));
+$('f-fit').innerHTML='<option value="">My land and beyond</option><option value="*">Matters for my land</option>'+Object.entries(PLACES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),hit=(o,q)=>{const t=flat([o.fit,o.name,o.sub,o.note,o.group,o.hab,o.stat].join(' '));return flat(q).split(/\s+/).every(w=>t.includes(w))};
+const drawSp=()=>{const g=i=>$(i).value,l=SP.filter(o=>hit(o,g('q-species').trim())&&(!g('f-group')||o.group==g('f-group'))&&(!g('f-hab')||o.hab==g('f-hab'))&&(!g('f-stat')||o.stat==g('f-stat'))&&(!g('f-fit')||(g('f-fit')=='*'?o.at:o.at.includes(g('f-fit')))));
+$('n-species').textContent=l.length+' of '+SP.length+' species';
+$('l-species').innerHTML=l.map(o=>`<button class="tile" data-sp="${o.id}">${PH[o.id]?`<img src="img/sp/${o.id}.jpg" width="720" height="480" loading="lazy" alt="">`:''}<div><b>${o.name}</b><span class="${o.stat==inv?'inv':''}">${o.stat}</span>${o.at?'<span class="ok">Matters for your land</span>':''}</div></button>`).join('')||'<p>Nothing matches. Try a shorter word or clear a filter.</p>'};
+['q-species','f-group','f-hab','f-stat','f-fit'].forEach(i=>$(i).addEventListener('input',drawSp));drawSp();
+$('l-species').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const o=SP.find(o=>o.id==b.dataset.sp),p=PH[o.id];let f='';
+if(p){const[n,by,l,i]=p,u='https://creativecommons.org/'+(l=='CC0'?'publicdomain/zero/1.0/':'licenses/'+LIC[l][1]);f=`<figure><img src="img/sp/${o.id}.jpg" width="720" height="480" alt="${esc(n)}"><figcaption>${esc(n)}. Photo: <a href="https://www.inaturalist.org/photos/${i}" rel="noopener">${esc(by)}</a>, <a href="${u}" rel="noopener">${LIC[l][0]}</a></figcaption></figure>`}
+$('spb').innerHTML=f+`<div class="body"><span class="tag">${o.stat}</span><h2 id="sp-h">${o.name}</h2><p class="small"><em>${o.sub}</em><br>${o.group}. ${o.hab}.</p><p>${o.note}</p>${o.fit?`<div class="fit"><b>On your land${o.at?': '+[...o.at].map(k=>PLACES[k].toLowerCase()).join(', '):''}</b><br>${o.fit}</div>`:''}<p class="small">Source: ${src(o.src)}</p></div>`;$('spd').showModal();$('spd').scrollTop=0});
+$('spx').onclick=()=>$('spd').close();$('spd').addEventListener('click',e=>{if(e.target==$('spd'))$('spd').close()});
+// planting
+$('l-land').innerHTML=LA.map(o=>{const d=Object.entries(o.dl);return`<article class="area"><img src="img/area/${o.id}.jpg" width="640" height="400" loading="lazy" alt="Plan map of this area"><div><span class="tag">${o.stat}</span><h3>${o.name}</h3><p>${o.note}</p><p><b>${d[0][0]}:</b> ${d[0][1]}</p><details><summary>More for this area</summary><dl>${d.slice(1).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details></div></article>`}).join('');
+$('plants').innerHTML=rows(PLN);$('animals').innerHTML=rows(ANI);
+// water
+$('months').innerHTML=[31,19,35,37,25,12,4,15,42,36,40,33].map((v,i)=>`<div class="${i>7?'wet':''}">${v}<i style="height:${v*4.4}px"></i><span>${'JFMAMJJASOND'[i]}</span></div>`).join('');
+Object.entries({swales:[0,1,2,16,15],pond:[3,4,5,6,10,11,13],safe:[8,7,12,9,14]}).forEach(([k,a])=>$('wr-'+k).innerHTML=rows(a.map(i=>WAT[i])));
+$('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pressed('wtabs',b.dataset.v);['swales','pond','safe','dig'].forEach(k=>$('w-'+k).hidden=k!=b.dataset.v)});
+$('wr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const wi=$('wm-img'),r=b.dataset.w=='relief';wi.setAttribute('href',r?'img/relief.jpg':'img/now-hd.jpg');wi.setAttribute('x',r?.6:0);wi.setAttribute('y',r?2.1:0);document.querySelectorAll('#wr button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+// land workspace
+let mode='3d',tab='places',api3=null,placeAt=null,LAND;
+const setTab=t=>{tab=t;pressed('ptabs',t);['places','storm'].forEach(k=>$('p-'+k).hidden=k!=t);$('panel').scrollTop=0;if(innerWidth<861&&scrollY)scrollTo(0,0)};
+const setMode=m=>{mode=m;pressed('mode',m);$('t3').hidden=m!='3d';$('flat').hidden=m!='map';$('past').hidden=m!='1956';$('when').hidden=m=='1956';$('opts').hidden=m!='3d';if(m!='3d')pop(false);if(m=='1956')cmp()};
+const pop=v=>{$('pop').hidden=!v;$('opts').setAttribute('aria-expanded',v)};
+$('opts').onclick=()=>pop($('pop').hidden);addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('pop').hidden){pop(false);$('opts').focus()}});$('stage').addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,#opts'))pop(false)});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setMode(b.dataset.v);if(mode!='3d'&&tab=='storm')setTab('places')});
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setTab(b.dataset.v);if(tab=='storm'&&mode!='3d')setMode('3d');});
+$('st-land').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pressed('st-land',b.dataset.v)});
+new MutationObserver(()=>{const on=$('st-land').lastElementChild.getAttribute('aria-pressed')=='true';$('pm-plan').style.display=$('pm-names').style.display=on?'':'none'}).observe($('st-land'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+// the two flat pictures can be zoomed and dragged
+const pz=(s,home)=>{let v=[...home],d=null;const put=()=>{const W=home[2],k=Math.max(.16,Math.min(1.25,v[2]/W));v[2]=W*k;v[3]=home[3]*k;v[0]=Math.max(0,Math.min(1000-v[2],v[0]));v[1]=Math.max(0,Math.min(800-v[3],v[1]));s.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));s.style.touchAction=k<.98?'none':'pan-y';if(s.id=='photo')cmp();else $('pm-scale').style.display=k<.98?'none':''},unit=()=>1/s.getScreenCTM().a;
+const zoom=(f,x=v[0]+v[2]/2,y=v[1]+v[3]/2)=>{const w=Math.max(home[2]*.16,Math.min(home[2]*1.25,v[2]*f)),g=w/v[2];v=[x-(x-v[0])*g,y-(y-v[1])*g,w,v[3]*g];put()};
+s.addEventListener('pointerdown',e=>{if(e.button)return;d=[e.clientX,e.clientY,v[0],v[1],0]});addEventListener('pointermove',e=>{if(!d||e.pointerType=='touch'&&s.style.touchAction!='none')return;const u=unit();if(!d[4]&&Math.hypot(e.clientX-d[0],e.clientY-d[1])<5)return;d[4]=1;v[0]=d[2]-(e.clientX-d[0])*u;v[1]=d[3]-(e.clientY-d[1])*u;put()});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>d=null);
+s.addEventListener('wheel',e=>{if(innerWidth<861)return;e.preventDefault();const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004),q.x,q.y)},{passive:false});
+return{zoom,all(){v=[...home];put()},look(x,y){const w=home[2]*.42,h=home[3]*.42;v=[x-w/2,y-h/2,w,h];put()}}};
+const cmp=()=>{const s=$('photo'),w=s.clientWidth;if(!w)return;const x=23+$('cmp').value/100*(w-46),r=s.getBoundingClientRect(),m=s.getScreenCTM();$('cmp-line').style.left=x-1.5+'px';$('ph-rect').setAttribute('width',Math.max(0,(r.left+x-m.e)/m.a))};
+const Z={map:pz($('pmap'),[268,158,412,356]),1956:pz($('photo'),[215,170,470,400])};$('cmp').addEventListener('input',cmp);const roPast=new ResizeObserver(cmp);roPast.observe($('photo'));
+$('z-in').onclick=()=>mode=='3d'?api3?.zoom(.78):Z[mode].zoom(.7);$('z-out').onclick=()=>mode=='3d'?api3?.zoom(1.28):Z[mode].zoom(1.43);$('z-all').onclick=()=>{choose(null);if(mode=='3d')api3?.home();else Z[mode].all()};
+// choosing a place: from the list, the map or the 3D labels
+const choose=(i,scroll)=>{const b=[...$('pm-key').children];b.forEach((l,j)=>{l.firstChild.setAttribute('aria-expanded',j===i);l.lastChild.hidden=j!==i});document.querySelectorAll('#pm-names .pin').forEach((g,j)=>g.classList.toggle('hot',j===i));[...$('t3-names').children].forEach((g,j)=>g.classList.toggle('hot',j===i));if(i===null)return;
+if(mode=='3d')api3?.look(i);else Z[mode].look(...placeAt[i]);if(scroll){setTab('places');if(innerWidth>860)b[i].scrollIntoView({block:'nearest'});else{const y=b[i].getBoundingClientRect().top-$('stage').offsetHeight-8;scrollTo(0,Math.max(0,scrollY+y))}}};
+// finished-plan map: coordinates share the 1000 x 800 photo grid, 1.44 units to a metre
+{const pts=s=>s.trim().split(/\s+/).map(p=>p.split(',').map(Number)),str=a=>a.map(p=>p.join()).join(' ');
+const slope=pts('340,400 341,399 351,390 361,382 367,376 372,372 388,358 399,352 415,345 438,336 456,335 499,334 538,335 619,342 625,343 633,342 635,353 637,363 641,382 650,432 633,434 565,445 546,447 521,451 497,456 434,475 411,485 405,477 375,452 364,444 353,436 324,415'),
+house=pts('392,439 372,422 361,413 348,400 369,377 370,378 392,399 395,395 403,403 399,407 412,419'),
+field=pts('324,404 318,394 332,371 346,349 348,339 349,332 363,322 382,309 397,302 412,298 424,295 433,292 451,286 482,286 491,287 497,290 500,293 497,301 480,314 470,324 439,326 434,327 412,336 396,344 381,352 373,358 364,367 347,381'),
+strip=pts('353,315 309,210 343,192 384,294'),
+A=pts('492,423.4 496,420 505,415.3 512,413.8 525,412.6 539,414 551,418.3 554.5,419.1'),B=pts('487,389.2 496.5,386.8 505,385.6 524.5,387.2 537,387 547,389.5 563,398.2'),C=pts('494,360 501.5,363.8 504.5,364.6 525,367.4 535,367.2 552,368.9 567.5,375.1'),
+path=pts('589.1,358.1 583.6,371.6 579.1,382.1 573.6,394.1 568.6,405.1 564.1,415.1 561.1,424.1 558.6,433.1 559.1,442.1 562.1,448.1'),road=pts('440,341 480,343 520,349 560,355 600,357 640,354'),
+olds=['492,360 554,365 550,370 526,377 504,367','592,366 635,366 638,382 594,386','552,392 632,386 640,404 566,420'].map(pts);
+let seed=7,meadow=[];const C3=C;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const inside=(p,g)=>{let r=false;for(let i=0,j=g.length-1;i<g.length;j=i++)if((g[i][1]>p[1])!=(g[j][1]>p[1])&&p[0]<(g[j][0]-g[i][0])*(p[1]-g[i][1])/(g[j][1]-g[i][1])+g[i][0])r=!r;return r};
+LAND={slope,house,field,strip,inside};const far=(p,l)=>Math.min(...l.slice(1).map((b,i)=>{const a=l[i],x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y)));return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*y)}));
+const scatter=(g,n,gap,ok=()=>true)=>{const X=g.map(p=>p[0]),Y=g.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y),o=[];for(let i=0;i<9000&&o.length<n;i++){const p=[x+rnd()*(Math.max(...X)-x),y+rnd()*(Math.max(...Y)-y)];if(inside(p,g)&&far(p,[...g,g[0]])>1&&ok(p)&&o.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>gap))o.push(p)}return o};
+const along=(l,step,dy=0)=>{const o=[];let k=step/2;l.slice(1).forEach((b,i)=>{const a=l[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);for(;k<d;k+=step)o.push([a[0]+(b[0]-a[0])*k/d,a[1]+(b[1]-a[1])*k/d+dy]);k-=d});return o};
+const f=n=>n.toFixed(1),veg=[],plant=(c,l,r)=>([x,y])=>veg.push([x,y,r,c])&&`<circle cx="${f(x+r*.35)}" cy="${f(y+r*.4)}" r="${r}" fill="#17261f" opacity=".35"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${c}"/><circle cx="${f(x-r*.28)}" cy="${f(y-r*.3)}" r="${f(r*.52)}" fill="${l}"/>`;
+const oak=plant('#28543d','#4c8260',4),shrub=plant('#3f7a3f','#7fae5a',1.9),almond=plant('#d58fa6','#f8dbe4',3),olive=plant('#75875c','#b5c296',3),rosemary=plant('#5b5f9c','#9a9fd4',1.6);
+const dots=(a,r)=>a.map((p,i)=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${r}" fill="${['#f6d743','#e2483d','#fff','#a678d0'][i%4]}"/>`).join('');
+const line=(a,c,w,x='')=>`<polyline points="${str(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const open=p=>far(p,road)>8&&far(p,path)>3&&[A,B,C].every(s=>far(p,s)>3);
+// valley strip: u runs along it from north to south, v across
+const at=(u,v)=>[309+34*v+(44+(-3)*v)*u,210-18*v+(105-3*v)*u];
+const rows=[.18,.39,.61,.82].map((v,i)=>[...Array(12)].map((_,k)=>at(.06+k*.063,v)).map(i%2?olive:almond).join('')).join('');
+const beds=[.85,.885,.92,.955].map(u=>line([at(u,.15),at(u,.85)],'#2f7a3a',2)).join('');
+// the laser heights sit 0.6 left and 2.1 up of the photo grid (1.5 m on the ground)
+const mv=a=>a.map(p=>[p[0]+.6,p[1]+2.1]);
+// planting on each swale: shrubs every 2 m on the bank, small plants on its outer foot, esparto on the uphill lip. The stone sill and the way below it stay clear
+const side=(l,step,o,k=step/2)=>{const r=[];l.slice(1).forEach((b,i)=>{const a=l[i],x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y);for(;k<d;k+=step)r.push([a[0]+(x*k+y*o)/d,a[1]+(y*k-x*o)/d]);k-=d});return r};
+const small=plant('#3f7a40','#7fae5a',1.5),esparto=plant('#b9ad63','#ddd596',1),herb=plant('#5b5f9c','#9a9fd4',1.1);
+const bank=(s,n)=>[[2.9,2.9,1.5,small],[2.9,4.7,.2,null],[4.3,-2.7,2,esparto]].map(([st,o,k,f])=>side(s,st,o,k).filter(p=>far(p,path)>3&&Math.abs(p[0]-n)>(o>0?4.2:0)).map((p,i)=>(f||(i%2?herb:esparto))(p)).join('')).join('');
+const swale=(s,n)=>line(s.map(p=>[p[0],p[1]-2.4]),'#8a6a3f',2.6)+line(s,'#2f9fc4',2.8)+bank(s,n);
+const flow=(a,b)=>`<path d="M${a}L${b}" stroke="#bfeaf7" stroke-width="1.5" stroke-dasharray="2.500 2" fill="none"/><path d="M${b[0]-2.2} ${b[1]+3}L${b[0]} ${b[1]}l2.200 3" stroke="#bfeaf7" stroke-width="1.5" fill="none"/>`;
+const cross=(x,y)=>`<rect x="${x-3}" y="${y-3.500}" width="6" height="6" rx="1" fill="#e4dcc6" stroke="#5b523f" stroke-width=".7"/>`;
+const inField=p=>far(p,pts('349,332 363,322 397,302 433,292 470,287'))>7;
+const clumps=[[398,322],[420,313],[442,306],[464,309],[484,297]].flatMap(([x,y])=>[[0,0],[4,1],[1,4],[-3,3],[-2,-3],[3,-3]].map(d=>[x+d[0],y+d[1]]));
+const hedge=[...along(pts('482,351 520,358 560,363.500 577,365'),4.2),...along(pts('591,365.500 634,363'),4.2)];
+const basins=scatter(pts('596,410 640,407 647,429 632,431 584,439'),14,7.5);
+$('pm-plan').innerHTML=`<path d="M0 0H1000V800H0ZM${str(slope)}ZM${str(field)}ZM${str(strip)}Z" fill="#17392b" fill-opacity=".5" fill-rule="evenodd"/>
+<polygon points="${str(slope)}" fill="#b3bf62" fill-opacity=".13"/>
+<polygon points="${str(strip)}" fill="#7fa04a" fill-opacity=".82"/>${[.08,.285,.5,.715,.92].map(v=>line([at(.03,v),at(.8,v)],'#a5c262',2.4)).join('')}${rows}${beds}${dots(along([...strip,strip[0]],3).map(p=>[p[0]+(346-p[0])*.045,p[1]+(253-p[1])*.03]),.9)}
+<clipPath id="pm-f"><polygon points="${str(field)}"/></clipPath><path clip-path="url(#pm-f)" d="M388 352L396 317 430 304 470 297 505 294 505 330 440 330Z" fill="#8fae4e" fill-opacity=".8"/>${dots(meadow=scatter(pts('392,341 400,318 430,305 470,299 497,295 478,313 468,322 438,324 412,333'),170,2.3,inField),.8)}${clumps.map(shrub).join('')}
+${[[352,357],[343,370],[364,346],[332,386],[376,338]].map(plant('#3f8a55','#8ccb7e',3)).join('')}
+${olds.map(o=>`<polygon points="${str(o)}" fill="#c9b04c" fill-opacity=".5"/>`+scatter(o,20,3.3,open).map(shrub).join('')).join('')}
+${line(path,'#d8c7a2',3.6,'opacity=".85"')}${hedge.map((p,i)=>i%4==2?rosemary(p):shrub(p)).join('')}
+${basins.map(p=>`<path d="M${f(p[0]-3.2)} ${f(p[1]-1)}a3.200 3.200 0 0 0 6.400 0" transform="rotate(180 ${f(p[0])} ${f(p[1]-.5)})" fill="none" stroke="#6b4d2a" stroke-width="1.3"/>`+shrub(p)).join('')}
+${[[508,446],[532,441],[606,433.500],[548,439],[474,453]].map(oak).join('')}
+${swale(mv(A),530.6)}${swale(mv(B),533.6)}${swale(mv(C),540.6)}<g transform="translate(.6 2.1)">${flow([530,408],[530,394])}${flow([533,382],[533,375])}${flow([540,363],[540,356])}${cross(530,410.8)}${cross(533,385)}${cross(540,365.700)}
+<polygon points="425.1,470.4 432,470.1 439.8,471.5 441.6,469.7 441.6,467.6 437.3,461.1 435.5,454.3" fill="#2f9fc4" stroke="#bfeaf7" stroke-width="1"/><ellipse cx="439.500" cy="469" rx="2.600" ry="2" fill="#b9ab88" stroke="#5b523f" stroke-width=".8"/>
+${line([[440,446.2],[421.2,476.9]],'#6b4d2a',5)}${line([[440,446.2],[421.2,476.9]],'#b98d55',2.6)}${line([[446,452],[443,442],[431,443],[417,450]],'#e4dcc6',3.6)}${line([[446,452],[443,442],[431,443],[417,450]],'#8d8268',1.2,'stroke-dasharray="1 2.5"')}</g>`;
+$('pm-lines').innerHTML=[slope,field,strip,house].map(g=>`<polygon points="${str(g)}"/>`).join('');
+// number, name, pin x, pin y, label side, what it is
+const K=[
+['Valley strip',334,222,1,'Rows of almond and olive over a cover crop, with a flowering margin. The trees already there stay.'],
+['Seedling beds',369,296,1,'Native plants raised with tap water for the slope. Drawn at the lower end until we know where the tap is.'],
+['Flower meadow',454,297,1,'The roadside field, mown once in late summer, with shrubs in clumps. The track along its edge stays clear.'],
+['Young oaks',340,352,-1,'The pines at this end stay, with holm oaks slipped in beneath them.'],
+['House garden',385,407,0,'All mature trees kept. Roof water can go to a tank, and there are boxes for little owls and bats.'],
+['Dam and spillway',417,466,-1,'A low bank holding 80 cm of water at most, with a stone spillway beside it. Needs an engineer. A large pine, about 11 m tall, stands over this line, so check its trunk and roots first.'],
+['Pond',447,461,1,'About 55 m³, in the hollow you marked. A small stone basin at the upper end catches silt.'],
+['Swale A',484,425,-1,'46 m. Stops short of the dirt road. Catches the hillside runoff and spills over a stone sill in the middle, down to B. Mastic, kermes oak and buckthorn grow on the bank, with rosemary and esparto grass at its foot and on the uphill lip.'],
+['Swale B',479,391,-1,'55 m. Also stops short of the dirt road. Takes the overflow from A and passes it down to C. Planted like A.'],
+['Swale C',484,366,-1,'53 m. Takes the overflow from B. The last catch before the tarmac road, with a wide stone sill. Planted like A.'],
+['Old fields',615,376,0,'Three patches with 20 shrubs each: kermes oak, mastic, buckthorn and juniper, plus a few holm oaks.'],
+['Road hedge',610,349,0,'Rosemary, mastic, kermes oak and wild olive. Wait until the region confirms the edge of the drovers’ road.'],
+['Plant basins',628,440,0,'Too steep for ditches here, so every plant gets its own small basin.'],
+['Open slope',490,440,0,'Mostly left alone for orchids, butterflies and wild bees, with a few oaks along the forest edge.']];
+$('pm-names').innerHTML=K.map((k,i)=>{const[n,x,y,s]=k;return`<text class="nm" x="${x+(s||0)*8}" y="${s?y+2.8:y+13}" text-anchor="${s>0?'start':s<0?'end':'middle'}">${n}</text><g class="pin"><circle cx="${x}" cy="${y}" r="5.600" fill="#edcf6d" stroke="#17261f" stroke-width=".9"/><text x="${x}" y="${y}" dy=".34em">${i+1}</text></g>`}).join('');
+$('pm-key').innerHTML=K.map((k,i)=>`<li><button aria-expanded="false"><i>${i+1}</i>${k[0]}</button><p hidden>${k[4]}</p></li>`).join('');placeAt=K.map(k=>[k[1],k[2]]);
+$('ph-lines').innerHTML=[slope,field,strip].map(a=>`<polygon points="${str(a)}"/>`).join('')+`<polygon points="${str(house)}" stroke="#ff8aa3"/>`;
+[...$('pm-key').children].forEach((l,i)=>l.firstChild.addEventListener('click',()=>choose(l.firstChild.getAttribute('aria-expanded')=='true'?null:i)));
+document.querySelectorAll('#pm-names .pin').forEach((g,i)=>g.addEventListener('click',()=>choose(i,true)));
+// 3D view: same photo grid, turned into metres. Heights come from land3d/heights.json
+const box=$('t3'),S3=1.44,CX=480,CY=350,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
+const start3=async()=>{
+const CDN='https://cdn.jsdelivr.net/npm/three@0.147.0/';
+const[H]=await Promise.all([fetch('land3d/heights.json').then(r=>{if(!r.ok)throw 0;return r.json()}),load(CDN+'build/three.min.js').then(()=>load(CDN+'examples/js/controls/OrbitControls.js'))]);
+const photo=await new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src='img/land-hd.jpg'});
+const T=THREE;T.ColorManagement.legacyMode=false;const{x0,y0,step,nx,ny,z}=H,V=(x,h,y)=>new T.Vector3((x-CX)/S3,h,(y-CY)/S3);
+let tall=1,plan=$('st-land').lastElementChild.getAttribute('aria-pressed')=='true',names=true,topo=null;$('t3-plan').setAttribute('aria-pressed',plan);
+const ground=(x,y)=>{const u=Math.max(0,Math.min(nx-1.001,(x-x0)/step)),v=Math.max(0,Math.min(ny-1.001,(y-y0)/step)),i=u|0,j=v|0,a=u-i,b=v-j,q=(i,j)=>z[j*nx+i]/100;return(q(i,j)*(1-a)+q(i+1,j)*a)*(1-b)+(q(i,j+1)*(1-a)+q(i+1,j+1)*a)*b};
+const pond=pts('425.1,470.4 432,470.1 439.8,471.5 441.6,469.7 441.6,467.6 437.3,461.1 435.5,454.3'),dam=[[440,446.2],[421.2,476.9]],level=576.48-560+.8;
+const ht=(x,y)=>(ground(x,y)-8)*tall;
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;box.prepend(R.domElement);
+R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D model of the land with the finished plan');
+const W=new T.Scene,cam=new T.PerspectiveCamera(38,1,1,1500);
+W.fog=new T.Fog('#cfdfd6',420,1100);
+W.add(new T.HemisphereLight('#eaf4ff','#a08f66',.72));const sun=new T.DirectionalLight('#fff1d2',.85);sun.position.set(-130,150,90);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-190,right:190,top:170,bottom:-170,far:500});sun.shadow.bias=-.0012;sun.shadow.normalBias=.4;W.add(sun);
+// ground pictures: photo alone, and photo with the plan painted on
+const paint=on=>{const c=document.createElement('canvas'),k=Math.min(innerWidth<700&&!topo?6:8,R.capabilities.maxTextureSize/((nx-1)*step));c.width=(nx-1)*step*k;c.height=(ny-1)*step*k;const g=c.getContext('2d');g.scale(k,k);g.translate(-x0,-y0);g.imageSmoothingQuality='high';g.drawImage(topo||photo,x0,y0,(nx-1)*step,(ny-1)*step);const done=()=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};if(on=='raw')return done();
+const poly=(a,col,al)=>{g.globalAlpha=al;g.fillStyle=col;g.beginPath();a.forEach(p=>g.lineTo(...p));g.closePath();g.fill();g.globalAlpha=1},ln=(a,col,w,close)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();a.forEach(p=>g.lineTo(...p));if(close)g.closePath();g.stroke()};
+if(topo){if(on){g.save();g.translate(-.6,-2.1);poly(strip,'#6f9a3c',.35);poly(field,'#8fae4e',.25);olds.forEach(o=>poly(o,'#c98f2c',.22));g.restore();ln([[446,452],[443,442],[431,443],[417,450]],'#8d8268',3.2);poly(pond,'#6d5a3c',1)}g.translate(-.6,-2.1);ln(path,'#fff6dd',3.6);ln(path,'#8d6a43',.7)}
+else if(!on)g.translate(-.6,-2.1);else{g.translate(-.6,-2.1);poly(slope,'#a9bb55',.2);poly(strip,'#7fa04a',.85);[.08,.285,.5,.715,.92].forEach(v=>ln([at(.03,v),at(.8,v)],'#a5c262',2.4));[.85,.885,.92,.955].forEach(u=>ln([at(u,.15),at(u,.85)],'#2f7a3a',2));
+g.save();g.beginPath();field.forEach(p=>g.lineTo(...p));g.clip();poly(pts('388,352 396,317 430,304 470,297 505,294 505,330 440,330'),'#8fae4e',.82);g.restore();
+meadow.forEach((p,i)=>{g.fillStyle=['#f6d743','#e2483d','#fff','#a678d0'][i%4];g.beginPath();g.arc(p[0],p[1],.75,0,7);g.fill()});
+olds.forEach(o=>poly(o,'#c9b04c',.4));ln(path,'#d2bf98',3.6);g.save();g.translate(.6,2.1);ln([[446,452],[443,442],[431,443],[417,450]],'#cfc6ac',3.6);poly(pond,'#6d5a3c',1);g.restore()}
+[slope,field,strip].forEach(a=>ln(a,topo?'#a81f45':'#fff',1.1,true));ln(house,topo?'#a81f45':'#fff',.8,true);
+return done()};
+let tex={};const texOf=on=>tex[on]??=paint(on);
+const mesh=(v,uv,idx,m)=>{const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o};
+const uvOf=(x,y)=>[(x-x0)/((nx-1)*step),1-(y-y0)/((ny-1)*step)];
+const mat=(c,o)=>new T.MeshLambertMaterial({color:c,side:T.DoubleSide,...o});
+const terrain=()=>{const v=[],uv=[],ix=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=x0+i*step,y=y0+j*step;let h=ht(x,y);if(plan&&inside([x,y],pond))h-=.7*tall;v.push(...V(x,h,y).toArray());uv.push(...uvOf(x,y));if(i<nx-1&&j<ny-1){const a=j*nx+i;ix.push(a,a+nx,a+1,a+1,a+nx,a+nx+1)}}
+const g=mesh(v,uv,ix,new T.MeshLambertMaterial({map:texOf(plan)}));g.castShadow=false;
+// cut sides, so the land reads as a block
+const e=[];for(let i=0;i<nx;i++)e.push([i,0]);for(let j=1;j<ny;j++)e.push([nx-1,j]);for(let i=nx-2;i>=0;i--)e.push([i,ny-1]);for(let j=ny-2;j>=0;j--)e.push([0,j]);const w=[],wi=[];e.forEach(([i,j],n)=>{const x=x0+i*step,y=y0+j*step;w.push(...V(x,ht(x,y),y).toArray(),...V(x,-6,y).toArray());if(n<e.length-1)wi.push(2*n,2*n+1,2*n+2,2*n+2,2*n+1,2*n+3)});
+const s=mesh(w,null,wi,mat('#a98a5c'));s.castShadow=false;return[g,s]};
+const dense=l=>{const o=[];l.slice(1).forEach((b,i)=>{const a=l[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2);for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])});o.push(l[l.length-1]);return o};
+// a strip that follows the ground; prof lists [sideways in map units, height above ground in m]
+const ribbon=(l,prof,m)=>{const d=dense(l),v=[],ix=[],n=prof.length;d.forEach((p,i)=>{const a=d[Math.max(0,i-1)],b=d[Math.min(d.length-1,i+1)],L=Math.hypot(b[0]-a[0],b[1]-a[1]),sx=(b[1]-a[1])/L,sy=-(b[0]-a[0])/L,h=ht(...p);prof.forEach(([s,u])=>v.push(...V(p[0]+sx*s,Math.max(h,ht(p[0]+sx*s,p[1]+sy*s))*(u>0)+ht(p[0]+sx*s,p[1]+sy*s)*(u<=0)+u,p[1]+sy*s).toArray()));if(i)for(let k=0;k<n-1;k++){const q=(i-1)*n+k;ix.push(q,q+n,q+1,q+1,q+n,q+n+1)}});return mesh(v,null,ix,m)};
+// buildings: laser roof heights in half-metre cells lined up with the walls; cells that differ by over 60 cm get a wall between them
+const roofed=(b,m)=>{const{o,u,v,nx,z,s:sh}=b,ny=z.length/nx,at=(i,j)=>i<0||j<0||i>=nx||j>=ny?0:z[j*nx+i]/100,pt=(i,j)=>[o[0]+u[0]*i+v[0]*j,o[1]+u[1]*i+v[1]*j],P=[],U=[],I=[],WP=[],WI=[],mid=[o[0]+u[0]*nx/2+v[0]*ny/2,o[1]+u[1]*nx/2+v[1]*ny/2],gc=ground(...mid),Y=h=>(gc-8)*tall+h-gc;
+const cor=(i,j,h)=>{let a=0,n=0;for(const[p,q]of[[i-1,j-1],[i,j-1],[i-1,j],[i,j]]){const k=at(p,q);if(k&&Math.abs(k-h)<.6){a+=k;n++}}return n?a/n:h};
+for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const h=at(i,j);if(!h)continue;const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],hs=c.map(p=>cor(...p,h)),n=P.length/3;
+c.forEach((p,k)=>{const q=pt(...p);P.push(...V(q[0],Y(hs[k]),q[1]).toArray());U.push(...uvOf(q[0]+sh[0],q[1]+sh[1]))});I.push(n,n+2,n+1,n,n+3,n+2);
+[[0,-1],[1,0],[0,1],[-1,0]].forEach(([a,b],k)=>{const g=at(i+a,j+b);if(g&&g>h-.6)return;const p=c[k],q=c[(k+1)%4],A=pt(...p),B=pt(...q),w=WP.length/3;WP.push(...V(A[0],Y(hs[k]),A[1]).toArray(),...V(B[0],Y(hs[(k+1)%4]),B[1]).toArray(),...V(A[0],g?Y(g)-.3:ht(...A)-.6,A[1]).toArray(),...V(B[0],g?Y(g)-.3:ht(...B)-.6,B[1]).toArray());WI.push(w,w+1,w+2,w+2,w+1,w+3)})}
+return[mesh(WP,null,WI,m),mesh(P,U,I,topo?mat('#cfc3ab'):mat('#fff',{map:texOf('raw')}))]};
+// trees and bushes: one small model per kind, repeated. Sizes come with each plant (width and height in metres)
+const PK={'#3f7a40':[1.9,1.5,'b'],'#b9ad63':[1.1,.8,'e'],'#d58fa6':[4,3.6,'a'],'#75875c':[3.8,3.4,'o'],'#5b5f9c':[1.5,1,'r'],'#28543d':[5.2,5,'t'],'#3f8a55':[2,2.4,'t']};
+const rn=s=>()=>(s=s*16807%2147483647)/2147483647,lite=innerWidth<700?.6:1;
+const leafTex=kind=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=rn(kind.length*977+kind.charCodeAt(0));g.lineCap='round';
+if(kind=='grass')for(let n=0;n<130;n++){const a=(r()-.5)*2.5,l=130+r()*110,v=130+r()*125|0,x=128+(r()-.5)*36;g.strokeStyle=`rgb(${v},${v},${v*.88|0})`;g.lineWidth=2.6;g.beginPath();g.moveTo(x,256);g.quadraticCurveTo(x+Math.sin(a)*l*.35,256-l*.8,Math.max(6,Math.min(250,x+Math.sin(a)*l*.8)),256-l*Math.cos(a*.75));g.stroke()}
+else if(kind=='needle')for(let n=0;n<26;n++){const a=r()*7,d=r()*82,x=128+Math.cos(a)*d,y=128+Math.sin(a)*d;for(let k=0;k<30;k++){const b=r()*7,l=20+r()*22,v=120+r()*135|0;g.strokeStyle=`rgb(${v},${v},${v*.92|0})`;g.lineWidth=2.4+r()*1.4;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(b)*l,y+Math.sin(b)*l);g.stroke()}}
+else{const thin=kind=='sprig',bl=kind=='bloom';g.strokeStyle='#6b5a48';g.lineWidth=3;for(let n=0;n<9;n++){const a=r()*7;g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.cos(a)*100,128+Math.sin(a)*100);g.stroke()}
+for(let n=0;n<(bl?230:thin?300:240);n++){const a=r()*7,d=Math.sqrt(r())*112,x=128+Math.cos(a)*d,y=128+Math.sin(a)*d,v=125+r()*130|0;g.fillStyle=bl?['#fff','#ffe3ec','#f7bccf','#ef9fba'][r()*4|0]:`rgb(${v},${v},${v*.9|0})`;g.beginPath();g.ellipse(x,y,bl?8:thin?11:11,bl?7:thin?2.8:6,r()*7,0,7);g.fill()}}
+const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+// far away, shrunken leaf pictures fade: raise their opacity by mip level so distant crowns stay full
+const leafMat=k=>{const m=new T.MeshLambertMaterial({map:leafTex(k),alphaTest:.38,vertexColors:true});m.onBeforeCompile=s=>s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>','vec2 lx=dFdx(vUv*256.),ly=dFdy(vUv*256.);diffuseColor.a*=1.+.3*max(0.,.5*log2(max(dot(lx,lx),dot(ly,ly))));\n#include <alphatest_fragment>');return m},LM={needle:leafMat('needle'),leaf:leafMat('leaf'),sprig:leafMat('sprig'),bloom:leafMat('bloom'),grass:leafMat('grass')},bark=new T.MeshLambertMaterial({color:'#fff',vertexColors:true});
+// crown: leaf cards spread over a few rounded clumps, lit as if the crown were solid. asp = crown radius / height, so cards stay square
+const crown=(seed,blobs,n,size,asp)=>{const r=rn(seed),P=[],N=[],U=[],C=[],I=[],cy=blobs.reduce((s,b)=>s+b[1],0)/blobs.length,lo=Math.min(...blobs.map(b=>b[1]-b[4])),hi=Math.max(...blobs.map(b=>b[1]+b[4]));
+for(let k=0;k<n;k++){const b=blobs[k%blobs.length],u=r()*2-1,a=r()*6.283,q=Math.sqrt(1-u*u),d=[q*Math.cos(a),u,q*Math.sin(a)],f=.45+.5*Math.sqrt(r()),p=new T.Vector3(b[0]+d[0]*b[3]*f,b[1]+d[1]*b[4]*f,b[2]+d[2]*b[3]*f),nn=new T.Vector3(d[0]+(r()-.5)*1.3,d[1]+.35+(r()-.5)*1.3,d[2]+(r()-.5)*1.3).normalize(),s=size*(b[5]||1)*(.75+r()*.5),e1=new T.Vector3(0,1,0).cross(nn).normalize(),e2=nn.clone().cross(e1),t=r()*6.283,c=Math.cos(t)*s,z=Math.sin(t)*s,i=P.length/3;
+const sh=.5+.5*Math.min(1,Math.max(0,(p.y-lo)/(hi-lo)))*(.6+.4*f),L=new T.Vector3(p.x*.8+d[0]*.5,(p.y-cy)/asp*.8+d[1]*.5+.35,p.z*.8+d[2]*.5).normalize();
+[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([g,h])=>{const A=g*c-h*z,B=g*z+h*c;P.push(p.x+e1.x*A+e2.x*B,Math.max(.01,p.y+(e1.y*A+e2.y*B)*asp),p.z+e1.z*A+e2.z*B);N.push(L.x,L.y,L.z);U.push((g+1)/2,(h+1)/2);C.push(sh,sh,sh)});I.push(i,i+1,i+2,i,i+2,i+3,i+2,i+1,i,i+3,i+2,i)}
+const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.userData.keep=true;return g};
+// wood: tapering bent tubes [[x,y,z],...], start radius, end radius (crown radii), colour
+const wood=(tubes,asp)=>{const P=[],C=[],I=[],c=new T.Color;tubes.forEach(([l,r0,r1,col])=>{const m=5,s=P.length/3;l.forEach((p,i)=>{const R=r0+(r1-r0)*i/(l.length-1);for(let k=0;k<m;k++){const a=k/m*6.283;P.push(p[0]+Math.cos(a)*R,p[1],p[2]+Math.sin(a)*R);c.set(col);C.push(c.r,c.g,c.b)}if(i)for(let k=0;k<m;k++){const a=s+(i-1)*m+k,b=s+(i-1)*m+(k+1)%m;I.push(a,a+m,b,b,a+m,b+m)}})});const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();g.userData.keep=true;return g};
+const tuft=v=>{const r=rn(v*101),P=[],N=[],U=[],C=[],I=[];for(let k=0;k<5;k++){const a=k*.63+r()*.4,c=Math.cos(a),z=Math.sin(a),i=P.length/3;[[-1,0],[1,0],[1,1],[-1,1]].forEach(([g,h])=>{P.push(c*g,h,z*g);N.push(c*g*.4,1,z*g*.4);U.push((g+1)/2,h);const q=.55+.45*h;C.push(q,q,q)});I.push(i,i+1,i+2,i,i+2,i+3,i+2,i+1,i,i+3,i+2,i)}const g=new T.BufferGeometry;[['position',P,3],['normal',N,3],['uv',U,2],['color',C,3]].forEach(([n,a,s])=>g.setAttribute(n,new T.Float32BufferAttribute(a,s)));g.setIndex(I);g.userData.keep=true;return g};
+const pineM=v=>{const r=rn(v*131+7),lean=.25+.5*r(),z=(r()-.5)*.5,at=y=>[lean*Math.sin(y*2.2)*.9-lean*.5,y,z*Math.sin(y*3)],B=[],W=[[[0,.12,.28,.45,.62,.78,.93].map(at),.1,.02,'#6f4d39']];
+for(let k=0;k<9;k++){const y=.5+.47*k/8,o=at(y-.05),a=k*2.4+r(),q=(k==8?.05:.62-.32*(k/8)*(k/8))*(.75+.5*r()),e=[o[0]+Math.cos(a)*q,y,o[2]+Math.sin(a)*q];B.push([...e,.42-.012*k,.06]);W.push([[o,[(o[0]+e[0])/2,y-.02,(o[2]+e[2])/2],e],.03,.008,'#6d4f3a'])}
+for(let k=0;k<4;k++){const y=.28+.06*k,o=at(y),a=k*1.9+v;W.push([[o,[o[0]+Math.cos(a)*.4,y+.015,o[2]+Math.sin(a)*.4]],.014,.004,'#7b6a5c'])}return[crown(v*37+3,B,96*lite,.27,.21),wood(W),'needle','#93aa6e']};
+const multi=(v,n,y0,sp,col)=>{const r=rn(v*61+5);return Array.from({length:n},(_,k)=>{const a=k/n*6.283+r(),q=sp*(.6+.5*r());return[[[Math.cos(a)*.05,0,Math.sin(a)*.05],[Math.cos(a)*q*.4,y0*.6,Math.sin(a)*q*.4],[Math.cos(a)*q,y0*1.35,Math.sin(a)*q]],.075,.025,col]})};
+const ringB=(v,n,y,q,R,h)=>{const r=rn(v*17+n);return Array.from({length:n},(_,k)=>{const a=k/n*6.283+r()*.6;return[Math.cos(a)*q,y+(r()-.5)*.08,Math.sin(a)*q,R*(.85+.3*r()),h]})};
+const KIND={p:[1,2,3].map(pineM),
+y:[1,2].map(v=>[crown(v*41,[...ringB(v,4,.27,.45,.5,.17),...ringB(v+3,3,.52,.3,.48,.17),[0,.8,0,.38,.18]],46*lite,.36,.55),wood([[[[0,0,0],[.02,.5,.02],[0,.85,0]],.07,.02,'#6b4c36']]),'needle','#96ae5e']),
+t:[1,2,3].map(v=>[crown(v*43,[...ringB(v,5,.42,.5,.5,.2),...ringB(v+7,3,.68,.3,.52,.2),[.05,.82,0,.42,.16]],56*lite,.3,.55),wood([...multi(v,v%2+1,.3,.25,'#5e4a3a'),[[[0,0,0],[0,.55,0]],.09,.03,'#5e4a3a']]),'leaf','#86a35c']),
+o:[1,2].map(v=>[crown(v*47,[...ringB(v,5,.56,.52,.46,.2),...ringB(v+2,2,.8,.22,.45,.17)],46*lite,.3,.56),wood(multi(v,3,.3,.42,'#75695b')),'sprig','#b4bc9c']),
+// upright cypress: a dense narrow spindle on a short trunk, with a slightly bent tip
+c:[1,2,3].map(v=>{const r=rn(v*53),b=(r()-.5)*.8,B=Array.from({length:18},(_,k)=>{const u=1-Math.pow(1-k/17,1.5),y=.13+.83*u,q=Math.min(1,.55+u*3)*Math.pow(1-u,.55)*.98+.05;return[b*u*u*.6+(r()-.5)*.12,y,(r()-.5)*.12,q,.06,.5+.5*Math.sqrt(1-u)]});return[crown(v*79,B,170*lite,.5,.1),wood([[[[0,0,0],[0,.18,0],[b*.2,.6,0]],.13,.04,'#6a5a4c']]),'needle','#5f7d48']}),
+// pine of 3 to 6 m, as by the entrance: one dark trunk, bare for the lowest third, open rounded crown
+m:[1,2,3].map(v=>{const r=rn(v*83+1),L=(r()-.5)*.35,at=y=>[L*Math.sin(y*2.6),y,L*.6*(1-Math.cos(y*3))-0],B=[],W=[[[0,.15,.32,.5,.7,.88].map(at),.075,.018,'#5d4a3c']];for(let k=0;k<11;k++){const u=k/10,y=.38+.5*u,o=at(y-.07),a=k*2.4+r(),q=(.66*Math.sin(Math.PI*(.3+.62*u))+.04)*(.8+.4*r()),e=[o[0]+Math.cos(a)*q,y,o[2]+Math.sin(a)*q];B.push([...e,.36,.115]);W.push([[o,[(o[0]+e[0])/2,y-.045,(o[2]+e[2])/2],e],.022,.006,'#66523f'])}return[crown(v*89,B,84*lite,.24,.45),wood(W),'needle','#9caf6a']}),
+j:[[crown(97,[[0,.2,0,.8,.2],[0,.42,0,.68,.2],[0,.65,0,.45,.2],[0,.84,0,.22,.14]],34*lite,.36,.54),null,'needle','#4f6340']],
+// esparto tussock
+e:[1,2].map(v=>[tuft(v),null,'grass','#c9c48a']),
+a:[1,2].map(v=>[crown(v*59,[...ringB(v,6,.6,.55,.42,.2),...ringB(v+1,3,.82,.3,.38,.15)],54*lite,.27,.56),wood([[[[0,0,0],[.02,.28,0]],.09,.06,'#4d3b32'],...multi(v,5,.4,.55,'#4d3b32').map(([l,...q])=>[l.map(p=>[p[0],p[1]+.2,p[2]]),...q])]),'bloom','#ffffff']),
+b:[1,2].map(v=>[crown(v*67,[...ringB(v,4,.35,.42,.5,.33),[0,.6,0,.55,.36]],20*lite,.42,.75),null,'leaf','#97a763']),
+s:[1,2].map(v=>[crown(v*71,[[0,.4,0,.75,.5]],8,.55,1),null,'sprig','#b5ab7c']),
+r:[[crown(73,[...ringB(1,3,.4,.35,.45,.4),[0,.6,0,.45,.36]],18*lite,.42,.75),null,'sprig','#a6abc8']]};
+const plants=l=>{const out=[],by={},M=new T.Matrix4,Q=new T.Quaternion,Y=new T.Vector3(0,1,0),c=new T.Color,fresh=new T.Color('#93b552');l.forEach((p,i)=>{const k=p[4],h=Math.abs(p[0]*73+p[1]*151|0);(by[k+h%KIND[k].length]??=[]).push([p,h])});
+for(const key in by){const[g,w,t,col]=KIND[key[0]][+key.slice(1)],a=by[key],o=new T.InstancedMesh(g,LM[t],a.length),s=w&&new T.InstancedMesh(w,bark,a.length);a.forEach(([[x,y,wd,ht_,k,gr,up=0],h],i)=>{const e=wd/2;Q.setFromAxisAngle(Y,h%63/10);M.compose(V(x,ht(x,y)-.08+up,y),Q,new T.Vector3(e,ht_,e));o.setMatrixAt(i,M);c.set(col);if(k!='a'&&k!='r')c.lerp(fresh,.4*(gr||0));o.setColorAt(i,c.multiplyScalar(.88+(h%25)/100));s&&s.setMatrixAt(i,M)});o.castShadow=o.receiveShadow=true;o.frustumCulled=false;out.push(o);if(s){s.castShadow=true;s.frustumCulled=false;out.push(s)}}return out};
+
+const old=H.trees.map(([x,y,w,h,k,g])=>[x,y,w,h,k,g]);
+let G=null,wet=false;const build=()=>{if(G){W.remove(G);G.traverse(o=>{o.geometry&&!o.geometry.userData.keep&&o.geometry.dispose();o.isInstancedMesh&&o.dispose()})}G=new T.Group;const add=(...a)=>a.flat(9).forEach(o=>G.add(o));
+add(terrain(),H.roofs.map(b=>roofed(b,mat('#cbb99a',{side:2}))));
+// trees standing where the dam and pond would go are left out of the finished plan
+const works=[A,B,C3,[[437,459],[443,451],[444,445],[437,440],[430,443],[420,449]]],stripN=strip.map(p=>[p[0]-.6,p[1]-2.1]),free=p=>!inside(p,pond)&&far(p,dam)>p[2]*.72+2&&(p[3]>2||works.every(l=>far(p,l)>7))&&(p[3]>=1.5||!inside(p,stripN)),kept=old.filter(free);
+if(!topo)add(plants(plan?kept:old));
+if(plan){const water=mat('#2f9fc4',{emissive:'#0b3a4c'}),soil=mat('#8b8152');
+const sills=[[A,530],[B,533],[C3,540]].map(([s,x])=>{const i=s.findIndex(p=>p[0]>x),a=s[i-1],b=s[i],q=x=>[x,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])];return[s,[[...s.slice(0,i).filter(p=>p[0]<x-2.6),q(x-2.5)],[q(x+2.5),...s.slice(i).filter(p=>p[0]>x+2.6)]],[q(x-2.5),q(x+2.5)]]});
+sills.forEach(([s,banks,gap])=>{banks.forEach(b=>add(ribbon(b,[[1.5,.08],[2.4,.5],[3.4,.5],[4.6,-.2]],soil)));add(ribbon(gap,[[1.3,.1],[4.6,.1],[6,-.1]],mat('#d9d0b8')));if(!wet)add(ribbon(s,[[-1.3,.12],[1.5,.12]],water))});
+const lv=(level-8)*tall,cen=[435,465];if(!wet)add(mesh([cen,...pond.map(p=>[cen[0]+(p[0]-cen[0])*1.12,cen[1]+(p[1]-cen[1])*1.12])].flatMap(p=>V(p[0],lv,p[1]).toArray()),null,pond.flatMap((_,i)=>[0,(i+1)%pond.length+1,i+1]),water));
+// dam: 40 cm above the water, sides 1 in 2
+{const[a,b]=dam,L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(b[1]-a[1])/L,-(b[0]-a[0])/L],v=[],ix=[];[a,b].forEach(p=>[[-6.6,-2.2],[-.8,.4],[.8,.4],[6.6,-2.2]].forEach(([s,u])=>v.push(...V(p[0]+n[0]*s,lv+u*tall,p[1]+n[1]*s).toArray())));for(let k=0;k<3;k++)ix.push(k,k+1,k+4,k+4,k+1,k+5);add(mesh(v,null,ix,mat('#a9854f')))}
+if(!topo)add(plants(veg.map(([x,y,r,c])=>{x-=.6;y-=2.1;const o=Math.min(...[A,B,C3].map(l=>far([x,y],l)));return[x,y,...(PK[c]||[2.2,1.4,'b']).map((v,i)=>i<2&&r==1.1?v*.65:v),r<2.9?.6:.4,o>2.8&&o<3?.48:0]}).filter(p=>p[3]<2||kept.every(q=>q[3]<1.2||q[4]=='p'||Math.hypot(p[0]-q[0],p[1]-q[1])>(p[2]+q[2])*.6))))}
+W.add(G);R.shadowMap.needsUpdate=true;ask()};
+const box3=K.map((k,i)=>{const s=document.createElement('span'),b=document.createElement('b'),e=document.createElement('em');b.textContent=i+1;e.textContent=k[0];s.append(b,e);$('t3-names').append(s);s.style.pointerEvents='auto';s.addEventListener('click',()=>choose(i,true));
+const p={0:[331,240],1:[362,293],2:[448,308],3:[346,358],4:[380,398],5:[424,472],6:[438,463],7:[507,416],8:[495,389],9:[545,370],10:[612,388],11:[612,364],12:[618,424],13:[490,440]}[i];return{s,p,up:[4,1.500,3,8,10,2.500,1.500,2,2,2,2.500,2.500,2.500,1.500][i]}});
+const O=new T.OrbitControls(cam,R.domElement);R.domElement.style.touchAction='pan-y';Object.assign(O,{enableZoom:false,maxPolarAngle:1.5,minDistance:25,maxDistance:460,enableDamping:false});
+let due=0;const ask=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const w=box.clientWidth,h=box.clientHeight;if(!w)return;const s=R.getSize(new T.Vector2);if(s.x!=w||s.y!=h){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+rainFit();R.render(W,cam);const done=[];box3.map(l=>{const q=V(l.p[0],ht(...l.p)+l.up,l.p[1]),d=q.distanceTo(cam.position);q.project(cam);return{l,q,d}}).sort((a,b)=>a.d-b.d).forEach(({l,q})=>{const x=(q.x+1)/2*w,y=(1-q.y)/2*h,wide=w>620,W2=wide?l.s.offsetWidth||150:30,hit=done.some(r=>Math.abs(y-r.y)<25&&x-13<r.x+r.w&&r.x<x-13+W2),ok=names&&plan&&q.z<1&&x>10&&x<w-16&&y>14&&y<h-14&&!hit;l.s.style.visibility=ok?'':'hidden';if(ok){done.push({x:x-13,y,w:W2});l.s.style.transform=`translate(${x-13}px,${y-13}px)`}})})};
+O.addEventListener('change',ask);const big=matchMedia('(min-width:861px)'),wheel=()=>{O.enableZoom=big.matches;R.domElement.style.touchAction=big.matches?'none':'pan-y'};wheel();big.addEventListener('change',wheel);
+// views: what to look at, then where to stand (map x, y, metres up)
+const VW={all:[[462,356,0],[405,12,142]],pond:[[430,458,8],[482,512,38]],swales:[[532,392,12],[512,262,42]],strip:[[346,254,0],[250,140,42]],top:[[475,345,8],[475,372,300]]};
+let fly=0;const goto=(k,quick)=>{const[t,c]=VW[k],far1=box.clientWidth<box.clientHeight*1.25?1.5*box.clientHeight/box.clientWidth:1,t1=V(t[0],t[2]*tall,t[1]),c1=V(c[0],c[2],c[1]).sub(t1).multiplyScalar(far1).add(t1),t0=O.target.clone(),c0=cam.position.clone(),s=performance.now();cancelAnimationFrame(fly);
+const run=n=>{const u=quick||still?1:Math.max(0,Math.min(1,(n-s)/900)),e=u*u*(3-2*u);O.target.lerpVectors(t0,t1,e);cam.position.lerpVectors(c0,c1,e);O.update();ask();if(u<1)fly=requestAnimationFrame(run)};run(s)};
+O.addEventListener('start',()=>cancelAnimationFrame(fly));
+const zoom=f=>{const d=cam.position.clone().sub(O.target);d.setLength(Math.max(25,Math.min(460,d.length()*f)));cam.position.copy(O.target).add(d);O.update();ask()};
+const face=v=>document.querySelectorAll('#t3-view button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==v));
+api3={zoom,home(){const b=document.querySelector('#t3-view [aria-pressed=true]');goto(b?b.dataset.v:'all')},look(i){const[x,y]=box3[i].p,up=document.querySelector('#t3-view [data-v=top]').getAttribute('aria-pressed')=='true';VW.at=up?[[x,y,8],[x,y+8,120]]:i==5||i==6?VW.pond:[[x,y,ht(x,y)/tall],[x-26,y-92,ht(x,y)/tall+46]];goto('at')}};
+$('t3-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;face(b.dataset.v);choose(null);goto(b.dataset.v)});
+const flip=(id,f)=>$(id).addEventListener('click',()=>{const v=$(id).getAttribute('aria-pressed')!='true';$(id).setAttribute('aria-pressed',v);f(v)});
+flip('t3-plan',v=>{plan=v;press('st-land',+v);build();if(wet)tryPick()});flip('t3-tall',v=>{tall=v?2:1;build();if(wet){lay();show()}});flip('t3-lab',v=>{names=v;ask()});
+let sheet=null;$('t3-map').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')=='true')return;const want=b.dataset.v=='topo';if(want&&!sheet){$('t3-msg').textContent='Loading the contours…';$('t3-msg').hidden=false;try{sheet=await new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src='img/topo.jpg'})}catch{$('t3-msg').textContent='The contours could not load. Try again.';return}$('t3-msg').hidden=true}
+document.querySelectorAll('#t3-map button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('t3-key').hidden=!want;topo=want?sheet:null;Object.values(tex).forEach(t=>t.dispose());tex={};build()});
+// storm: water depths worked out beforehand (land3d/storm), one picture per storm holding 36 moments, 10 minutes apart
+const FR=36,opt={mm:100,cn:75},atlas={},press=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+let info=null,cur=null,now=0,playing=0,token=0;const zero=new Float32Array(nx*ny);
+const wg=new T.BufferGeometry,wpos=new Float32Array(nx*ny*3),d0=new Float32Array(nx*ny),d1=new Float32Array(nx*ny);{const ix=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i;ix.push(a,a+nx,a+1,a+1,a+nx,a+nx+1)}wg.setIndex(ix)}
+wg.setAttribute('position',new T.BufferAttribute(wpos,3));wg.setAttribute('d0',new T.BufferAttribute(d0,1));wg.setAttribute('d1',new T.BufferAttribute(d1,1));
+const wm=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{m:{value:0},tall:{value:1}},vertexShader:'attribute float d0;attribute float d1;uniform float m;uniform float tall;varying float d;varying vec3 p;void main(){d=mix(d0,d1,m);p=position+vec3(0.,d*tall+.07,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+fragmentShader:'varying float d;varying vec3 p;void main(){float a=smoothstep(.003,.02,d);if(a<.02)discard;vec3 n=normalize(cross(dFdx(p),dFdy(p)));if(n.y<0.)n=-n;float s=.86+.2*n.y-.12*n.x;vec3 c=mix(vec3(.36,.78,.93),vec3(.02,.27,.50),smoothstep(.01,.7,d));gl_FragColor=vec4(c*s,a*mix(.62,.93,smoothstep(.02,.3,d)));}',extensions:{derivatives:true},side:T.DoubleSide});
+const wmesh=new T.Mesh(wg,wm);wmesh.frustumCulled=false;wmesh.visible=false;wmesh.renderOrder=2;W.add(wmesh);
+const base=new Float32Array(nx*ny);const lay=()=>{for(let j=0,k=0;j<ny;j++)for(let i=0;i<nx;i++,k++){const x=x0+i*step,y=y0+j*step;base[k]=z[k]/100-8-(plan&&inside([x,y],pond)?.7067:0);const v=V(x,base[k]*tall,y);wpos[3*k]=v.x;wpos[3*k+1]=v.y;wpos[3*k+2]=v.z}wm.uniforms.tall.value=tall;wg.attributes.position.needsUpdate=true};
+// white dots that drift downhill on the water
+const ND=700,dots=new Float32Array(ND*3).fill(-99),dot=Array.from({length:ND},()=>({x:0,y:0,l:0})),dg=new T.BufferGeometry;dg.setAttribute('position',new T.BufferAttribute(dots,3));const dm=new T.Points(dg,new T.PointsMaterial({color:'#fff',size:.75,transparent:true,opacity:.9,depthWrite:false}));dm.frustumCulled=false;dm.renderOrder=3;dm.visible=false;W.add(dm);
+// rain streaks
+const NR=900,rp=new Float32Array(NR*6),rs=Array.from({length:NR},()=>[Math.random(),Math.random(),Math.random()]),rg=new T.BufferGeometry;rg.setAttribute('position',new T.BufferAttribute(rp,3));const rain=new T.LineSegments(rg,new T.LineBasicMaterial({color:'#eaf6ff',transparent:true,opacity:.5,depthWrite:false}));rain.frustumCulled=false;rain.visible=false;W.add(rain);
+let fall=0;const rainFit=()=>{if(!rain.visible)return;const w=300/S3*1.2,hh=70;rs.forEach(([a,b,c],i)=>{const y=(1-(c+fall)%1)*hh,x=(a-.5)*w*1.9,q=(b-.5)*w*1.5;rp.set([x,y,q,x+.25,y+2.6,q],i*6)});rg.attributes.position.needsUpdate=true};
+const hard=t=>{const u=t/180;return u<=0||u>=1?0:u<.4?u/.4:(1-u)/.6};
+const key=(m=+plan)=>`p${m}_${opt.mm}_${opt.cn}`;
+const getAtlas=k=>atlas[k]??=(info.dry.includes(k)?Promise.resolve(null):new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);const p=g.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let n=0;n<o.length;n++)o[n]=p[4*n];ok({o,w:c.width})};i.onerror=no;i.src='land3d/storm/'+k+'.png'})).catch(e=>{delete atlas[k];throw e});
+const put=(out,f)=>{if(!cur||f<=0)return out.set(zero);f=Math.min(FR,f)-1;const X=f%6*nx,Y=(f/6|0)*ny;for(let j=0,k=0;j<ny;j++){let q=(Y+j)*cur.w+X;for(let i=0;i<nx;i++,k++,q++){const v=cur.o[q]/255;out[k]=v*v*2}}};
+let f0=-1;const show=()=>{const f=Math.min(FR-.001,now/10),i=f|0;if(i!=f0){f0=i;put(d0,i);put(d1,i+1);wg.attributes.d0.needsUpdate=wg.attributes.d1.needsUpdate=true}wm.uniforms.m.value=f-i;const r=hard(now);rain.visible=!!playing&&r>0&&!still;rain.material.opacity=.15+.5*r*Math.min(1,opt.mm/80);$('st-t').value=now;table();ask()};
+const wat=k=>d0[k]+(d1[k]-d0[k])*wm.uniforms.m.value;
+const drift=dt=>{for(let n=0;n<ND;n++){const p=dot[n];let i=Math.round(p.x),j=Math.round(p.y),k=j*nx+i;p.l-=dt;if(p.l<=0||wat(k)<.008){p.l=0;for(let q=0;q<25;q++){i=2+Math.random()*(nx-4)|0;j=2+Math.random()*(ny-4)|0;k=j*nx+i;if(wat(k)>.012){p.x=i;p.y=j;p.l=1+Math.random()*2.5;break}}}
+if(p.l>0){i=Math.max(1,Math.min(nx-2,Math.round(p.x)));j=Math.max(1,Math.min(ny-2,Math.round(p.y)));k=j*nx+i;const s=q=>base[q]+wat(q),gx=(s(k-1)-s(k+1))/2,gy=(s(k-nx)-s(k+nx))/2,g=Math.hypot(gx,gy)+1e-6,sp=Math.min(16,60*Math.pow(wat(k),.5)*Math.sqrt(g))*dt;p.x=Math.max(1,Math.min(nx-2,p.x+gx/g*sp));p.y=Math.max(1,Math.min(ny-2,p.y+gy/g*sp));const v=V(x0+p.x*step,s(k)*tall+.3,y0+p.y*step);dots.set([v.x,v.y,v.z],n*3)}else dots[n*3+1]=-99}dg.attributes.position.needsUpdate=true};
+// figures: [today, plan], every 5 minutes
+const num=(m,c,t=now)=>{const a=info.runs[key(m)][c],f=t/5,i=Math.min(a.length-1,f|0),j=Math.min(a.length-1,i+1);return a[i]+(a[j]-a[i])*(f-i)};
+const m3=v=>(v<10?Math.round(v*10)/10:Math.round(v)).toLocaleString('en')+' m³',ls=v=>(v<10?Math.round(v*10)/10:Math.round(v))+' litres a second';
+const table=()=>{const h=now/60|0,m=Math.round(now%60);$('st-clock').textContent=`${h} h ${String(m).padStart(2,'0')} min, ${Math.round(num(1,'rain'))} mm fallen`;$('st-t').setAttribute('aria-valuetext',$('st-clock').textContent);
+$('st-tab').querySelector('tbody').innerHTML=[['Running past the house, in the hollow below the dam',ls(num(0,'flow')),ls(num(1,'flow'))],['Total past the house so far',m3(num(0,'past')),m3(num(1,'past'))],['Water in the pond (55 m³ up to its spillway)','No pond',m3(num(1,'pond'))],['Water in the swales (31 m³ up to their spillways)','No swales',m3(num(1,'sw'))]].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')};
+const say=()=>{const a=info.runs[key(0)],b=info.runs[key(1)],e=a.past.length-1,A=a.past[e],B=b.past[e],pk=r=>Math.max(...r.flow),mm=opt.mm+' mm',clock=t=>{const h=t/60|0,m=t%60;return[h&&h+' h',(m||!h)&&m+' min'].filter(Boolean).join(' ')};let s;
+if(A<1)s=`With ${mm} on this ground, almost all the rain soaks in. Next to nothing runs past the house or reaches the pond.`;
+else{s=`In this storm ${m3(A)} runs past the house today, and ${m3(B)} with the finished plan. ${pk(b)>.9*pk(a)?`The strongest flow stays at about ${ls(pk(b))}, because the pond and swales are already full when it comes.`:`The strongest flow goes from ${ls(pk(a))} to ${ls(pk(b))}.`} `;s+=b.full?`The pond is full after ${clock(b.full)}, and then water goes over its spillway.`:`The pond reaches ${m3(Math.max(...b.pond))} and does not fill.`;if(b.over)s+=` The top swale starts spilling after ${clock(b.over)}.`}$('st-say').textContent=s};
+const stop=()=>{cancelAnimationFrame(playing);playing=0;rain.visible=false;$('st-go').textContent=now>=360?'Play again':'Play storm';ask()};
+const play=()=>{if(now>=360)now=0;let last=performance.now();$('st-go').textContent='Pause';const run=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;now=Math.min(360,now+dt*10);fall+=dt*.9;if(!still)drift(dt);show();if(now>=360){playing=0;stop()}else playing=requestAnimationFrame(run)};playing=requestAnimationFrame(run)};
+const pick=async()=>{const id=++token,was=playing;if(!info){$('st-say').textContent='Loading the storm…';info=await fetch('land3d/storm/storms.json').then(r=>{if(!r.ok)throw 0;return r.json()})}const a=await getAtlas(key());if(id!=token)return false;cur=a;if(!wet){wet=true;build()}lay();f0=-1;wmesh.visible=true;dm.visible=!still;$('st-tab').hidden=false;$('st-end').hidden=false;say();show();return true};
+const tryPick=()=>pick().catch(()=>{stop();$('st-say').textContent='This storm could not load. Check your connection and try again.';return false});
+[['st-mm','mm'],['st-cn','cn']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt[k]=+b.dataset.v;press(id,b.dataset.v);if(wet)tryPick()}));
+$('st-land').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.v!=+plan)$('t3-plan').click()});
+$('st-go').onclick=async()=>{if(playing)return stop();if(!wet&&!await tryPick())return;const q=box.getBoundingClientRect();if(q.top<-9||q.bottom>innerHeight+9)$("stage").scrollIntoView({behavior:still?'auto':'smooth'});if(!playing)play()};
+$('st-t').oninput=async e=>{const v=+e.target.value;if(!wet&&!await tryPick())return;now=v;dots.fill(-99);dg.attributes.position.needsUpdate=true;dot.forEach(d=>d.l=0);show()};
+$('st-end').onclick=()=>{token++;stop();wet=false;now=0;wmesh.visible=dm.visible=false;$('st-tab').hidden=$('st-end').hidden=true;$('st-say').textContent='';$('st-clock').textContent='Not started';$('st-t').value=0;$('st-go').textContent='Play storm';build()};
+
+new ResizeObserver(ask).observe(box);build();goto('all',true);$('t3-msg').hidden=true;$('t3-poster').remove();document.fonts?.ready.then(ask)};
+const watch3=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){watch3.disconnect();start3().catch(()=>{$('t3-msg').textContent='The 3D view could not start in this browser. Plan map shows the same plan.'})}},{rootMargin:'300px'});watch3.observe(box);
+}
+// screens
+const V=['land','water','planting','species'];
+const go=first=>{let[h,k]=location.hash.slice(1).split('-');if(V.includes(k))h=k;const v=V.includes(h)?h:'land';V.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v=='land'&&['3d','map','1956'].includes(k))setMode(k);if(first!==true)scrollTo(0,0)};
+addEventListener('hashchange',go);go(true);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
