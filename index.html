@@ -1081,8 +1081,9 @@ const farH=(x,y)=>{const dx=x-480,dy=y-357,r=Math.hypot(dx,dy);if(Math.abs(dx)<=
 const FCOL=`uniform vec3 sD,sC,hS,hG,hz;uniform float hk;vec3 lit(vec3 a,vec3 n){return a*(sC*max(dot(n,sD),0.)+mix(hG,hS,.5+.5*n.y));}vec3 air(vec3 c,float d){return mix(c,hz,1.-exp(-d*hk));}`;
 let farSea=-1;const farUrl=n=>['n','m','f'].map(k=>`img/far-${k}${n==1||!GPH[n]?'':n}${lite<1?'-s':''}.webp`),farPics=()=>{if(farSea<0||farSea==season)return;const n=season;Promise.all(farUrl(n).map(getPic)).then(l=>{if(season!=n)return;farSea=n;['tN','tM','tF'].forEach((k,i)=>{const t=new T.Texture(l[i]);t.encoding=T.sRGBEncoding;t.anisotropy=8;t.needsUpdate=true;FU[k].value.dispose();FU[k].value=t});ask()}).catch(()=>{})};
 const farLoad=()=>{if(farAsked||!GL2)return;farAsked=true;const s=lite<1?'-s':'',px=(u,srgb)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u}),tx=i=>{const t=new T.Texture(i);t.encoding=T.sRGBEncoding;t.anisotropy=8;t.needsUpdate=true;return t};
-Promise.all([px('img/far-h.webp'),...farUrl(season).map(u=>px(u)),fetch('land3d/around.json').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([h,n,m,f,tr])=>{
-const c=document.createElement('canvas');c.width=NA0;c.height=NR0;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(h,0,0);const d=g.getImageData(0,0,NA0,NR0).data;fh=new Float32Array(NA0*NR0);for(let k=0;k<fh.length;k++)fh[k]=(d[4*k]*256+d[4*k+1])/20+200;
+Promise.all([fetch('land3d/far-h.json').then(r=>{if(!r.ok)throw 0;return r.json()}),...farUrl(season).map(u=>px(u)),fetch('land3d/around.json').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([h,n,m,f,tr])=>{
+// plain numbers, never read back from a picture: some browsers alter canvas pixels, which made 13 m spikes
+if(h.length!=NA0*NR0)throw 0;fh=new Float32Array(NA0*NR0);for(let k=0,v=0;k<fh.length;k++){v=k%NA0?v+h[k]:h[k];fh[k]=v/20+200}
 FU.tN.value=tx(n);FU.tM.value=tx(m);FU.tF.value=tx(f);farSea=season;setTimeout(farPics);FU.gT.value=gritTex;farMesh();farTrees(tr);
 PEAK.forEach(([n,e,no])=>{const de=2*(e+.323),dn=-2*(no+.168),D=1.392756**2+.031882**2,dx=(1.392756*de-.031882*dn)/D,dy=(.031882*de+1.392756*dn)/D,s=document.createElement('span');s.className='pk';s.textContent=n;$('t3-names').append(s);pks.push({s,x:480+dx,y:350+dy})});
 O.maxDistance=5200;farLook();build();ask()}).catch(()=>{farAsked=false})};
