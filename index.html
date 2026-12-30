@@ -639,14 +639,15 @@ const ev=[],ei=[];[[88,8,88,30,20.27],[86,30,86,39,20.16,19.18],[86,39,74,39,19.
 return[mesh(v,uv,ix,wallM()),mesh(sv,su,si,stoneM()),mesh(ev,null,ei,mat('#b08a5e'))]};
 const stoneUV=(o)=>{const p=o.geometry.attributes.position,u=[];for(let i=0;i<p.count;i++){const q=i&~3,dx=p.getX(q+1)-p.getX(q),dz=p.getZ(q+1)-p.getZ(q),L=Math.hypot(dx,dz)*(dx+dz*.01<0?-1:1)||1;u.push((p.getX(i)*dx+p.getZ(i)*dz)/L/6.4,p.getY(i)/6.4)}o.geometry.setAttribute('uv',new T.Float32BufferAttribute(u,2));return o};
 // stone walls: face at the line, top carried back over the step in the ground (wallfix.py), a short return at each end. Banks are in the ground itself
-const lines=()=>{if(!SH)return[];const o=[];for(const w of SH.walls){if(!w.w)continue;const P=[],U=[],I=[],P2=[],U2=[],I2=[],E=w.p.length-1,OF=[.02,.45,.9,1.4,1.9,2.5],K1=OF.length;let d=0;
+// the ground's own material leaves a hole round the walker for the finer ground, so the wall tops need one without that hole
+let capMat=null;const lines=()=>{if(!SH)return[];capMat??=grit(new T.MeshLambertMaterial({map:null,side:T.DoubleSide}),true);const o=[];for(const w of SH.walls){if(!w.w)continue;const P=[],U=[],I=[],P2=[],U2=[],I2=[],E=w.p.length-1,OF=[.02,.45,.9,1.4,1.9,2.5],K1=OF.length;let d=0;
 w.p.forEach(([x,y,a,b,f,top],i)=>{const m=o=>[x+a*o*S3,y+b*o*S3],zt=(top/100-8)*tall+.05,q=(o,h)=>{const p=m(o);return V(p[0],h,p[1]).toArray()};if(i)d+=Math.hypot(x-w.p[i-1][0],y-w.p[i-1][1])/S3;const lo=Math.min(ht(x,y),ht(...m(-.5)))-.5;
 P.push(...q(-.06,lo),...q(0,zt),...q(.42,zt+.02));U.push(d/5.1,0,d/5.1,(zt-lo)/5.1,d/5.1,(zt-lo+.42)/5.1);
 OF.forEach((r,k)=>{const g=ht(...m(r));P2.push(...q(r,k==K1-1?g-.08:Math.max(zt,g+.02)));U2.push(...uvOf(...m(r+.5)))});
 if(i){const n=3*(i-1),e=K1*(i-1);I.push(n,n+3,n+1,n+1,n+3,n+4,n+1,n+4,n+2,n+2,n+4,n+5);for(let j=0;j<K1-1;j++)I2.push(e+j,e+j+1,e+K1+j,e+j+1,e+K1+j+1,e+K1+j)}
 });
 for(const i of[0,E]){const[x,y,a,b,f,top]=w.p[i],zt=(top/100-8)*tall+.05,e=i*K1;let n=P.length/3;OF.forEach((r,k)=>{const X=x+a*r*S3,Y=y+b*r*S3,v=e+k,lo=ht(X,Y)-.6;P.push(P2[3*v],P2[3*v+1]+(k&&k<K1-1?.01:0),P2[3*v+2],P2[3*v],lo,P2[3*v+2]);U.push(r/5.1,(P2[3*v+1]-lo)/5.1,r/5.1,0);if(k)I.push(n-2,n-1,n,n,n-1,n+1);n+=2})}
-o.push(mesh(P,U,I,topo?mat('#b9ab90',{side:2}):mat('#fff',{map:picT('img/drystone.jpg',1),side:2})));if(!topo){const g=mesh(P2,U2,I2,terr.material);g.castShadow=false;o.push(g)}}return o};
+o.push(mesh(P,U,I,topo?mat('#b9ab90',{side:2}):mat('#fff',{map:picT('img/drystone.jpg',1),side:2})));if(!topo){capMat.map=terr.material.map;const g=mesh(P2,U2,I2,capMat);g.castShadow=false;o.push(g)}}return o};
 // height of a stone wall's top at a map point, for feet
 const capAt=(x,y)=>{let t=-1e9;if(SH)for(const w of SH.walls){if(!w.w)continue;const B=w.box??=[0,1].flatMap(k=>{const v=w.p.map(p=>p[k]);return[Math.min(...v)-2,Math.max(...v)+2]});if(x<B[0]||x>B[1]||y<B[2]||y>B[3])continue;for(const[a,b,u,v,f,c]of w.p){const X=x-a,Y=y-b;if(Math.abs(X*v-Y*u)<.8){const s=(X*u+Y*v)/S3;if(s>0&&s<1.8)t=Math.max(t,(c/100-8)*tall+.05)}}}return t};
 
