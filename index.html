@@ -538,7 +538,7 @@ const flow=(a,b)=>`<path d="M${a}L${b}" stroke="#bfeaf7" stroke-width="1.5" stro
 const cross=(x,y)=>`<rect x="${x-3}" y="${y-3.500}" width="6" height="6" rx="1" fill="#e4dcc6" stroke="#5b523f" stroke-width=".7"/>`;
 const inField=p=>far(p,pts('349,332 363,322 397,302 433,292 470,287'))>7;
 const clumps=[[398,322],[420,313],[442,306],[464,309],[484,297]].flatMap(([x,y])=>[[0,0],[4,1],[1,4],[-3,3],[-2,-3],[3,-3]].map(d=>[x+d[0],y+d[1]]));
-const hedge=[...along(pts('482,351 520,358 560,363.500 577,365'),4.2),...along(pts('591,365.500 634,363'),4.2)];
+const hedge=along(pts('591,365.500 634,363'),4.2);
 const basins=scatter(pts('596,410 640,407 647,429 632,431 584,439'),14,7.5);
 $('pm-plan').innerHTML=`<path d="M0 0H1000V800H0ZM${str(slope)}ZM${str(field)}ZM${str(strip)}Z" fill="#17392b" fill-opacity=".5" fill-rule="evenodd"/>
 <g data-g="p"><polygon points="${str(strip)}" fill="#8b9b55" fill-opacity=".85"/>${line(ffWay,'#dccb9d',2.2)}${beds}${ffOld.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${f(p[2]*.72)}" fill="#40593c" stroke="#fff" stroke-width=".5" stroke-dasharray="1.2 1"/>`).join('')}${ffHedge.map((p,i)=>[ffS,ffR][i%2](p)).join('')}${ffHerb.map((p,i)=>[ffR,ffT][i%2](p)).join('')}${FF.map(k=>k[5].map(plant(k[2],k[3],k[4])).join('')).join('')}${dots(along([...strip,strip[0]],3).map(p=>[p[0]+(346-p[0])*.045,p[1]+(253-p[1])*.03]),.9)}
@@ -552,7 +552,7 @@ ${[[508,446],[532,441],[606,433.500],[548,439],[474,453]].map(oak).join('')}
 <polygon points="446,464.8 446.8,466.5 447.2,468.5 448,470.2 448.8,472 449.4,474 449.8,476 448.5,477.2 447.2,478.5 446,479.8 444.2,479 442.8,478 441,477.2 439,476.8 437.4,476 438.4,474.6 440,472.4 442.5,469.2" fill="#2f9fc4" stroke="#bfeaf7" stroke-width="1"/><ellipse cx="446.500" cy="477.500" rx="2" ry="1.600" fill="#b9ab88" stroke="#5b523f" stroke-width=".8"/>
 ${line([[449.4,459.5],[432.2,481.4]],'#6b4d2a',5)}${line([[449.4,459.5],[432.2,481.4]],'#b98d55',2.6)}${line([[447.5,466.5],[452.5,458.8],[449,455],[441,455.6],[430,453],[421,453]],'#e4dcc6',3.6)}${line([[447.5,466.5],[452.5,458.8],[449,455],[441,455.6],[430,453],[421,453]],'#8d8268',1.2,'stroke-dasharray="1 2.5"')}</g></g>`;
 const pondP=pts('446,464.8 446.8,466.5 447.2,468.5 448,470.2 448.8,472 449.4,474 449.8,476 448.5,477.2 447.2,478.5 446,479.8 444.2,479 442.8,478 441,477.2 439,476.8 437.4,476 438.4,474.6 440,472.4 442.5,469.2');
-AREA={s:{p:[slope],at:[515,436]},o:{p:olds,at:[575,384]},f:{p:[field],at:[420,318]},v:{p:[strip],at:[346,254]},g:{p:[house],at:[385,408]},wp:{p:[mv(pondP)],at:[444,474]},wl:{l:[A,B,C].map(mv),at:[528,392]},h:{l:[pts('482,351 520,358 560,363.500 577,365'),pts('591,365.500 634,363')],at:[558,362]},t:{l:[pts('412,479 435,468 498,449 522,444 566,438 645,426')],at:[520,447]}};AREA.w={p:AREA.wp.p,l:AREA.wl.l,at:[482,438]};areaSvg=(k,x)=>(AREA[k].p||[]).map(g=>`<polygon points="${str(g)}" ${x}/>`).join('')+(AREA[k].l||[]).map(g=>`<polyline points="${str(g)}" ${x} class="ln"/>`).join('');
+AREA={s:{p:[slope],at:[515,436]},o:{p:olds,at:[575,384]},f:{p:[field],at:[420,318]},v:{p:[strip],at:[346,254]},g:{p:[house],at:[385,408]},wp:{p:[mv(pondP)],at:[444,474]},wl:{l:[A,B,C].map(mv),at:[528,392]},h:{l:[pts('591,365.500 634,363')],at:[612,364]},t:{l:[pts('412,479 435,468 498,449 522,444 566,438 645,426')],at:[520,447]}};AREA.w={p:AREA.wp.p,l:AREA.wl.l,at:[482,438]};areaSvg=(k,x)=>(AREA[k].p||[]).map(g=>`<polygon points="${str(g)}" ${x}/>`).join('')+(AREA[k].l||[]).map(g=>`<polyline points="${str(g)}" ${x} class="ln"/>`).join('');
 $('pm-lines').innerHTML=[slope,field,strip,house].map(g=>`<polygon points="${str(g)}"/>`).join('');
 // name, pin x, pin y, label side, what it is, key, group (w water, p planting, h house)
 const K=[
@@ -566,7 +566,7 @@ const K=[
 ['Flower meadow',454,297,1,'The roadside field, mown once in late summer, with shrubs in clumps. The track along its edge stays clear.','meadow','p'],
 ['Young oaks',340,352,-1,'The pines at this end stay, with holm oaks slipped in beneath them.','oaks','p'],
 ['Old fields',615,376,0,'Three patches with 20 shrubs each: kermes oak, mastic, buckthorn and juniper, plus a few holm oaks.','fields','p'],
-['Road hedge',610,349,0,'Rosemary, mastic, kermes oak and wild olive. Wait until the region confirms the edge of the drovers’ road.','hedge','p'],
+['Road hedge',610,349,0,'Only the stretch east of the dirt road. Rosemary, mastic, kermes oak and wild olive. Wait until the region confirms the edge of the drovers’ road.','hedge','p'],
 ['Plant basins',628,440,0,'Too steep for ditches here, so every plant gets its own small basin.','basins','p'],
 ['Open slope',490,440,0,'Mostly left alone for orchids, butterflies and wild bees, with a few oaks along the forest edge.','slope','p'],
 ['House garden',385,407,0,'All mature trees kept. Roof water can go to a tank, and there are boxes for little owls and bats.','garden','h']];
