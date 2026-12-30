@@ -30,6 +30,7 @@ nav a{display:flex;align-items:center;gap:8px;color:#dfe8da;text-decoration:none
 nav a[aria-current]{background:var(--straw);color:#17261f}nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 header :focus-visible{outline-color:var(--straw)}
 @media(hover:hover){nav a:not([aria-current]):hover{background:#2c5f49}}
+.lang{border:1.5px solid #f1f5ea80;background:none;color:#f1f5ea;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700;flex:none}@media(hover:hover){header .lang:hover{background:#2c5f49}}.tool.lg-t,.lg-p{display:none}.lg-t{font-weight:800}main{position:relative}
 /* land workspace */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 392px;height:calc(100dvh - var(--head));min-height:520px}
 .stage{position:relative;overflow:hidden;background:linear-gradient(#7fb4cb,#d9e4d3 60%)}
@@ -109,6 +110,7 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px) 28px}footer p
 @media(max-width:860px){
 :root{--head:0px;--foot:calc(62px + env(safe-area-inset-bottom,0px))}body{padding-bottom:var(--foot)}
 header{position:fixed;top:auto;bottom:0;left:0;right:0;height:var(--foot);padding:0 6px env(safe-area-inset-bottom,0px)}header>b{display:none}nav{flex:1;gap:2px}nav a{flex:1;flex-direction:column;justify-content:center;gap:1px;height:54px;padding:0;font-size:15px;line-height:1.15}nav svg{width:22px;height:22px}
+header .lang{display:none}.tool.lg-t{display:grid}.walking .tool.lg-t{display:none}.lg-p{display:block;position:absolute;right:16px;top:14px;z-index:6;background:var(--card);color:var(--ink);border-color:var(--line)}#v-land:not([hidden])~.lg-p{display:none}main .band:first-child h1{padding-right:96px}
 .work{position:relative;display:block;min-height:0;height:calc(100dvh - var(--foot));overflow:hidden;background:#8d8a72;--sheet:86px;--under:86px}.stage{position:absolute;inset:0 0 calc(var(--under) - 16px)}
 .panel{position:absolute;left:0;right:0;bottom:0;height:var(--sheet);z-index:7;border:0;border-radius:16px 16px 0 0;box-shadow:0 -2px 10px #0004;padding:0 16px 20px;transition:height .24s ease-out}.panel.drag{transition:none}.panel.peek{overflow:hidden}.stage.walking{inset:0}.stage.walking~.panel{display:none}
 .panel .tabs{display:block;top:0;margin:0 -16px 6px;padding:0 16px 8px;touch-action:none;cursor:grab}.panel .tabs .seg{display:flex}.grab{display:grid;place-items:center;width:100%;height:26px;border:0;background:none;padding:0}.grab::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--soft)}
@@ -128,7 +130,7 @@ header{position:fixed;top:auto;bottom:0;left:0;right:0;height:var(--foot);paddin
 <a href="#land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.500 6 2.500 6-2.500v14L15 20l-6-2.500L3 20zM9 3.500v14M15 6v14"/></svg>Land</a>
 <a href="#water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 01-13 0C5.500 11 8 8 12 3z"/></svg>Water</a>
 <a href="#planting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 13C12 8 8.500 6 4 6c0 5 3 7 8 7zM12 11c0-4 3-7 8-7 0 5-3 7.500-8 7.500"/></svg>Planting</a>
-<a href="#species"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 7.500L17 6.300A4 4 0 009.500 8v2L3 18h7.500a7 7 0 007-7V9zM10 18v3M13.500 17.500V21"/></svg>Species</a></nav></header>
+<a href="#species"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 7.500L17 6.300A4 4 0 009.500 8v2L3 18h7.500a7 7 0 007-7V9zM10 18v3M13.500 17.500V21"/></svg>Species</a></nav><button class="lang" data-lang="l" lang="es">Español</button></header>
 <main>
 <section id="v-land" hidden><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">My land</h1>
 <div class="work" id="land3d">
@@ -143,7 +145,7 @@ header{position:fixed;top:auto;bottom:0;left:0;right:0;height:var(--foot);paddin
 <text x="418" y="425">House</text><text x="388" y="238">Valley strip</text><text x="500" y="300">Roadside field</text><text x="645" y="400" text-anchor="end">Old fields</text><text x="455" y="520">Pine forest</text></svg>
 <i id="cmp-line"></i><div class="over cmp"><p><span>1956</span><span>2024</span></p><input type="range" id="cmp" min="0" max="100" step="0.1" value="50" aria-label="Slide between the 1956 and the 2024 photo"></div></div>
 <div class="over tl"><div class="seg" id="mode" role="group" aria-label="View"><button data-v="3d" aria-pressed="true">3D model</button><button data-v="map" aria-pressed="false">Plan map</button><button data-v="1956" aria-pressed="false">1956</button></div></div>
-<div class="over tr"><button class="tool" id="z-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="tool" id="z-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="tool" id="z-all" aria-label="Show the whole land" title="Show the whole land"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="tool" id="opts" aria-label="View options" title="View options" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM4 13.500l8 4.500 8-4.500"/></svg></button></div>
+<div class="over tr"><button class="tool" id="z-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="tool" id="z-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="tool" id="z-all" aria-label="Show the whole land" title="Show the whole land"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="tool" id="opts" aria-label="View options" title="View options" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM4 13.500l8 4.500 8-4.500"/></svg></button><button class="tool lg-t" data-lang="s" lang="es" aria-label="Español">ES</button></div>
 <div class="over pop" id="pop" hidden><div class="zr w-side"><span>Zoom</span><span><button id="y-out" aria-label="Zoom out">−</button><button id="y-in" aria-label="Zoom in">+</button></span></div><div id="p3d"><h3 class="w-side">Look from</h3><div class="seg w-side" id="t3-view"><button data-v="all" aria-pressed="true">The side</button><button data-v="top" aria-pressed="false">Above</button><button data-v="valley" aria-pressed="false">The valley</button></div>
 <h3>Ground</h3><div class="seg" id="t3-map" role="group" aria-label="Ground"><button data-v="photo" aria-pressed="true">Aerial photo</button><button data-v="topo" aria-pressed="false">Contours</button></div>
 <p class="small" id="t3-key" hidden>Thin lines are half a metre apart, brown lines 1 m, and dark lines 5 m. Numbers are metres above sea level, and their tops point uphill. Red lines are your boundaries. Trees and plants are hidden so you can read the ground.</p>
@@ -208,7 +210,7 @@ header{position:fixed;top:auto;bottom:0;left:0;right:0;height:var(--foot);paddin
 <div class="find"><input id="q-species" type="search" placeholder="Search species" aria-label="Search species"><select id="f-fit" aria-label="On my land"></select><select id="f-group" aria-label="Group"></select><select id="f-hab" aria-label="Habitat"></select><select id="f-stat" aria-label="Status"></select></div><p class="small" id="n-species" aria-live="polite"></p><div class="tiles" id="l-species"></div></div></div>
 <footer><div class="in"><p class="small">Photos are cropped from openly licensed photos on iNaturalist. Open a species to see its photographer and licence. Some licences do not allow commercial use. Researched 29 December 2026. Where an entry says “general knowledge”, the point comes from established ecology or practice and has not been checked for your land.</p></div></footer></section>
 <dialog id="spd" aria-labelledby="sp-h"><button class="tool x" id="spx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="spb"></div></dialog>
-</main>
+<button class="lang lg-p" data-lang="l" lang="es">Español</button></main>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -424,10 +426,10 @@ const ANI=[['Pond life','Natterjack toad (394), sharp-ribbed newt (290) and spin
 const pressed=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
 const rows=a=>a.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
 // species
-const fill=(id,first,a)=>$(id).innerHTML=`<option value="">${first}</option>`+[...new Set(a)].map(x=>`<option>${x}</option>`).join('');
+const fill=(id,first,a)=>$(id).innerHTML=`<option value="">${first}</option>`+[...new Set(a)].map(x=>`<option value="${esc(x)}">${x}</option>`).join('');
 fill('f-group','All groups',SP.map(o=>o.group));fill('f-hab','All habitats',SP.map(o=>o.hab));fill('f-stat','Any status',SP.map(o=>o.stat));
 $('f-fit').innerHTML='<option value="">All places</option><option value="*">Matters for my land</option>'+Object.entries(PLACES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),hit=(o,q)=>{const t=flat([o.fit,o.name,o.sub,o.note,o.group,o.hab,o.stat].join(' '));return flat(q).split(/\s+/).every(w=>t.includes(w))};
+let tl=()=>'';const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),hit=(o,q)=>{const t=flat([o.fit,o.name,o.sub,o.note,o.group,o.hab,o.stat].map(s=>s+' '+tl(String(s??''))).join(' '));return flat(q).split(/\s+/).every(w=>t.includes(w))};
 const drawSp=()=>{const g=i=>$(i).value,l=SP.filter(o=>hit(o,g('q-species').trim())&&(!g('f-group')||o.group==g('f-group'))&&(!g('f-hab')||o.hab==g('f-hab'))&&(!g('f-stat')||o.stat==g('f-stat'))&&(!g('f-fit')||(g('f-fit')=='*'?o.at:o.at.includes(g('f-fit')))));
 $('n-species').textContent=l.length+' of '+SP.length+' species';
 $('l-species').innerHTML=l.map(o=>`<button class="tile" data-sp="${o.id}">${PH[o.id]?`<img src="img/sp/${o.id}.jpg" width="720" height="480" loading="lazy" alt="">`:''}<div><b>${o.name}</b><span class="${o.stat==inv?'inv':''}">${o.stat}</span>${o.at?'<span class="ok">Matters for your land</span>':''}</div></button>`).join('')||'<p>Nothing matches. Try a shorter word or clear a filter.</p>'};
@@ -945,6 +947,27 @@ if(v=='planting'){if(AK[k]||k=='forest')setPt('areas');setArea(AK[k]?k:area)}
 if(v=='species'&&k){$('f-fit').value=k=='land'?'*':k;for(const i of['q-species','f-group','f-hab','f-stat'])$(i).value='';drawSp()}
 {let t=up?0:y;if(up&&v=='water'&&k)t=scrollY+$('wtabs').getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'))-14;scrollTo(0,t);kept[v]=t}seen=v};
 addEventListener('hashchange',go);go(true);
+// language switch: lang/es.json maps each English text to Spanish; every text the page writes is translated as it appears
+{const A=['aria-label','title','alt','placeholder','aria-valuetext'],T=new WeakMap,AT=new WeakMap;let D=null,L={},on=false;
+const nf=s=>s.replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d)\.(\d)/g,'$1,$2'),up=s=>s[0].toUpperCase()+s.slice(1),lo=s=>s[0].toLowerCase()+s.slice(1),ls=s=>nf(s).replace('litres a second','litros por segundo');
+const one=s=>D[s]??(L[s.toLowerCase()]&&lo(L[s.toLowerCase()])),list=s=>{const a=s.split(', ').map(one);return a.every(Boolean)?a.join(', '):null};
+const PT=[[/^(.+)\. Photo:$/,m=>one(m[1])&&one(m[1])+'. Foto:'],[/^(\d+) of (\d+) species$/,m=>`${m[1]} de ${m[2]} especies`],[/^All (\d+)$/,m=>`Ver las ${m[1]}`],[/^On your land: (.+)$/,m=>list(m[1])&&'En tu terreno: '+list(m[1])],
+[/^(.+), (\d+)$/,m=>one(m[1])&&one(m[1])+', '+m[2]],[/^(\d+ h \d+ min), (\d+) mm fallen$/,m=>`${m[1]}, han caído ${m[2]} mm`],[/^[\d.,]+ litres a second$/,m=>ls(m[0])],[/^[\d.,]+ m³$/,m=>nf(m[0])],
+[/^With (\d+) mm on this ground, almost/,m=>`Con ${m[1]} mm sobre este suelo, casi toda la lluvia se infiltra. Apenas pasa agua junto a la casa ni llega a la charca.`],
+[/^In this storm (\S+ m³) runs past the house today, and (\S+ m³) with the finished plan\. (.+)$/,m=>{let r=m[3];for(const[a,b]of[[/The strongest flow stays at about (.+?) litres a second, because the pond and swales are already full when it comes\./,'El caudal máximo se mantiene en unos $1 litros por segundo, porque la charca y las zanjas ya están llenas cuando llega.'],[/The strongest flow goes from (.+?) litres a second to (.+?) litres a second\./,'El caudal máximo pasa de $1 a $2 litros por segundo.'],[/The pond is full after (.+?), and then water goes over its spillway\./,'La charca se llena al cabo de $1 y después el agua sale por el aliviadero.'],[/The pond reaches (.+?) and does not fill\./,'La charca llega a $1 y no se llena.'],[/The top swale starts spilling after (.+?)\./,'La zanja de arriba empieza a rebosar al cabo de $1.']])r=r.replace(a,b);return nf(`En esta tormenta pasan ${m[1]} junto a la casa hoy, y ${m[2]} con el proyecto acabado. ${r}`)}],
+[/^([^.]+)\. ([^.]+)\.$/,m=>one(m[1])&&one(m[2])&&`${one(m[1])}. ${one(m[2])}.`]];
+const tr=s=>{const k=s.replace(/\s+/g,' ').trim();if(!k||!D)return null;let r=one(k);if(!r)r=list(k);if(!r)for(const[p,f]of PT){const m=k.match(p);if(m&&(r=f(m)))break}if(!r)return null;if(/^\p{Lu}/u.test(k)&&k!=k.toUpperCase()&&!D[k])r=up(r);return s.match(/^\s*/)[0]+r+s.match(/\s*$/)[0]};
+const skip=n=>!n||/^(SCRIPT|STYLE)$/.test(n.nodeName)||n.closest?.('[data-lang]');
+const text=n=>{const o=T.get(n);if(o&&n.data==o[1]){if(!on)n.data=o[0];return}if(!on||skip(n.parentNode))return;const r=tr(n.data);if(r&&r!=n.data){T.set(n,[n.data,r]);n.data=r}};
+const attr=(e,a)=>{const v=e.getAttribute(a);if(!v)return;const m=AT.get(e)||{},o=m[a];if(o&&v==o[1]){if(!on)e.setAttribute(a,o[0]);return}if(!on||skip(e))return;const r=tr(v);if(r&&r!=v){m[a]=[v,r];AT.set(e,m);e.setAttribute(a,r)}};
+const all=n=>{if(n.nodeType==3)return text(n);if(n.nodeType!=1||skip(n))return;for(const a of A)attr(n,a);n.querySelectorAll(A.map(a=>`[${a}]`).join()).forEach(e=>A.forEach(a=>attr(e,a)));const w=document.createTreeWalker(n,4);let t;while(t=w.nextNode())text(t)};
+new MutationObserver(l=>{if(on)for(const m of l)m.type=='attributes'?attr(m.target,m.attributeName):m.type=='characterData'?text(m.target):m.addedNodes.forEach(all)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A});
+tl=s=>on&&tr(s)||'';
+const B=document.querySelectorAll('[data-lang]'),name=document.title,mark=()=>{$('months').querySelector('span').textContent=on?'E':'J';B.forEach(b=>{b.lang=on?'en':'es';b.textContent=b.dataset.lang=='s'?(on?'EN':'ES'):on?'English':'Español';if(b.dataset.lang=='s')b.setAttribute('aria-label',on?'English':'Español')})};
+const set=async v=>{if(v&&!D){D=await fetch('lang/es.json').then(r=>{if(!r.ok)throw 0;return r.json()});for(const k in D)L[k.toLowerCase()]=D[k]}on=v;document.documentElement.lang=v?'es':'en';document.title=v&&D[name]||name;all(document.body);mark();drawSp();api3?.ask()};
+B.forEach(b=>b.onclick=()=>set(!on).then(()=>{try{localStorage.setItem('lang',on?'es':'en')}catch{}}).catch(()=>{b.textContent=b.dataset.lang=='s'?'ES ↻':'Español ↻'}));
+let want='';try{want=localStorage.getItem('lang')||''}catch{}const q=new URLSearchParams(location.search).get('lang');if(q)want=q;mark();if((want||navigator.language||'').startsWith('es'))set(true).catch(()=>{})}
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
