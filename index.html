@@ -1209,7 +1209,7 @@ $('st-t').oninput=async e=>{const v=+e.target.value;if(!wet&&!await tryPick())re
 $('st-end').onclick=()=>{token++;stop();wet=false;now=0;wmesh.visible=dm.visible=false;$('st-tab').hidden=$('st-end').hidden=true;$('st-say').textContent='';$('st-clock').textContent='Not started';$('st-t').value=0;$('st-go').textContent='Play storm';build()};
 
 // walking: eye level on the laser ground. Map units are 1/1.44 m; yaw 0 looks north, turning right is positive
-const MX=(nx-1)*step/S3,MY=(ny-1)*step/S3;let on=false,me={x:581,y:377,yaw:-1.9,pitch:-.06,eye:0},keys={},stick=null,wloop=0,wlast=0,wset=null,air=false,wide=false;const high=()=>air&&me.alt>9;
+const MX=(nx-1)*step/S3,MY=(ny-1)*step/S3;let on=false,me={x:473.4,y:403.2,yaw:0,pitch:-.06,eye:0},keys={},stick=null,wloop=0,wlast=0,wset=null,air=false,wide=false;const high=()=>air&&me.alt>9;
 const gritTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),r=rn(4242);g.fillStyle='#808080';g.fillRect(0,0,512,512);const all=(x,y,f)=>{for(const a of[-512,0,512])for(const b of[-512,0,512])if(x+a>-40&&x+a<552&&y+b>-40&&y+b<552)f(x+a,y+b)};
 for(let n=0;n<160;n++){const x=r()*512,y=r()*512,s=20+r()*36,v=r()<.5?70:190;all(x,y,(x,y)=>{const q=g.createRadialGradient(x,y,0,x,y,s);q.addColorStop(0,`rgba(${v},${v},${v},.28)`);q.addColorStop(1,`rgba(${v},${v},${v},0)`);g.fillStyle=q;g.fillRect(x-s,y-s,2*s,2*s)})}
 for(let n=0;n<2600;n++){const x=r()*512,y=r()*512,s=.8+r()*r()*5,a=r()*3.1,v=90+r()*150|0;all(x,y,(x,y)=>{g.fillStyle='rgba(40,40,40,.45)';g.beginPath();g.ellipse(x+s*.4,y+s*.5,s,s*.7,a,0,7);g.fill();g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();g.ellipse(x,y,s,s*.7,a,0,7);g.fill()})}
